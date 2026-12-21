@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "rlvr-grpo-reasoner: From-Scratch NumPy Framework for RLVR, GRPO, GFPO & Test-Time Compute Scaling"
+message: "If you use this software or reproduce these benchmarks in your research, please cite it using the metadata below."
+type: software
+version: "0.1.0"
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/JoyceLeo326/rlvr-grpo-reasoner"
+url: "https://github.com/JoyceLeo326/rlvr-grpo-reasoner"
+authors:
+  - family-names: Liu
+    given-names: Jiarui
+    email: jrleo326@gmail.com
+    affiliation: Peking University
+keywords:
+  - reinforcement-learning
+  - rlvr
+  - grpo
+  - gfpo
+  - test-time-compute
+  - reasoning-models
+  - mcts
+  - beam-search
