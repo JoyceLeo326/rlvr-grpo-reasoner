@@ -61,32 +61,32 @@ flowchart LR
 
 For each prompt $q$, sample a group of $G$ trajectories $\{o_1, \dots, o_G\} \sim \pi_{\theta_{\text{old}}}(\cdot \mid q)$ and obtain exact programmatic verification rewards $r_i \in \{0, 1\}$. GRPO eliminates the learned Value Critic network by computing exact group-relative normalized advantages:
 
-$$
+```math
 \hat{A}_i = \begin{cases} \dfrac{r_i - \mu_G}{\sigma_G + \epsilon}, & \sigma_G > 0, \\[6pt] 0, & \sigma_G = 0, \end{cases} \qquad \mu_G = \frac{1}{G}\sum_{j=1}^G r_j, \quad \sigma_G = \sqrt{\frac{1}{G}\sum_{j=1}^G (r_j - \mu_G)^2}.
-$$
+```
 
 The policy is updated by maximizing the PPO-clipped token-level surrogate minus the unbiased, strictly non-negative **Schulman $k_3$ KL estimator** against the frozen SFT reference policy $\pi_{\text{ref}}$:
 
-$$
-\mathcal{J}_{\text{GRPO}}(\theta) = \frac{1}{\sum_{i=1}^{BG} \lvert o_i \rvert} \sum_{i=1}^{BG} \sum_{t=1}^{\lvert o_i \rvert} \left[ \min\!\left(\rho_{i,t}\hat{A}_i,\; \mathrm{clip}(\rho_{i,t}, 1-\epsilon, 1+\epsilon)\hat{A}_i\right) - \beta\,\hat{D}_{\mathrm{KL}}^{k_3}\!\left(\pi_\theta(o_{i,t}) \,\|\, \pi_{\text{ref}}(o_{i,t})\right) \right],
-$$
+```math
+\mathcal{J}_{\text{GRPO}}(\theta) = \frac{1}{\sum_{i=1}^{BG} \lvert o_i \rvert} \sum_{i=1}^{BG} \sum_{t=1}^{\lvert o_i \rvert} \left[ \min\left(\rho_{i,t}\hat{A}_i,\; \mathrm{clip}(\rho_{i,t}, 1-\epsilon, 1+\epsilon)\hat{A}_i\right) - \beta\,\hat{D}_{\mathrm{KL}}^{k_3}\left(\pi_\theta(o_{i,t}) \,\|\, \pi_{\text{ref}}(o_{i,t})\right) \right],
+```
 
 where $\rho_{i,t} = \dfrac{\pi_\theta(o_{i,t} \mid q, o_{i,<t})}{\pi_{\theta_{\text{old}}}(o_{i,t} \mid q, o_{i,<t})}$ and, letting $\Delta_{i,t} = \log\pi_{\text{ref}}(o_{i,t}) - \log\pi_\theta(o_{i,t})$:
 
-$$
+```math
 \hat{D}_{\mathrm{KL}}^{k_3}(\Delta_{i,t}) = e^{\Delta_{i,t}} - \Delta_{i,t} - 1 \ge 0, \qquad \frac{\partial \hat{D}_{\mathrm{KL}}^{k_3}}{\partial \log \pi_\theta(o_{i,t})} = 1 - e^{\Delta_{i,t}}.
-$$
+```
 
 ### 2. Group Filtered / Length-Efficiency Policy Optimization (GFPO)
 
 Under vanilla GRPO, a concise verified solution and a `NOP`-padded verbose solution receive identical outcome reward $r_i = 1$, preserving or inflating boilerplate length. GFPO scores every verified positive trajectory ($r_i > 0$) strictly by its **reward-per-effective-token efficiency**:
 
-$$
+```math
 e_i = \frac{r_i}{L_i + \eta \cdot n_i^{\mathrm{nop}}},
-$$
+```
 
 where $L_i = \lvert o_i \rvert$ is total generated length and $n_i^{\mathrm{nop}}$ counts superfluous `NOP` steps. Within each group:
-- **Mixed groups** (both successes and failures): GFPO filters out bloated positive outliers ($m_i = 0$ for lower-efficiency winners beyond top-$\lceil \kappa \lvert P \rvert \rceil$), retains the most concise verified winners paired with negative trajectories, and applies bounded efficiency weighting strictly among retained positives (ensuring every verified solution remains strictly above any incorrect trajectory).
+- **Mixed groups** (both successes and failures): GFPO filters out bloated positive outliers ($m_i = 0$ for lower-efficiency winners beyond the top $\lceil \kappa \lvert P \rvert \rceil$ trajectories), retains the most concise verified winners paired with negative trajectories, and applies bounded efficiency weighting strictly among retained positives (ensuring every verified solution remains strictly above any incorrect trajectory).
 - **All-solved groups** (where vanilla GRPO stalls with $\sigma_G = 0$): GFPO ranks verified solutions by $e_i$ to continue compressing redundant tokens without sacrificing accuracy.
 
 ---
