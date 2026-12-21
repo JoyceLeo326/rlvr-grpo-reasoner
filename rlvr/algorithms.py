@@ -1,7 +1,8 @@
-"""RLVR Post-Training Algorithms: REINFORCE, PPO (with Value Critic + GAE), GRPO, and GFPO.
+"""RLVR Post-Training Algorithms: REINFORCE, PPO, GRPO, Dr. GRPO, DAPO, and GFPO.
 
-All four trainers share an identical environment, rollout budget, reference
-policy snapshot, and evaluation harness for controlled scientific comparison:
+All six trainers share an identical environment, rollout budget, reference
+policy snapshot, entropy telemetry, and evaluation harness for controlled
+scientific comparison:
 
   1. ``REINFORCETrainer``: Policy gradient with exponential moving-average baseline.
   2. ``PPOTrainer``: Actor-Critic with learned per-step GRU Value Critic, GAE,
@@ -9,7 +10,13 @@ policy snapshot, and evaluation harness for controlled scientific comparison:
   3. ``GRPOTrainer``: Critic-free Group Relative Policy Optimization (DeepSeekMath/R1)
      with exact group-normalized advantages, PPO-Clip surrogate, and unbiased
      Schulman k3 KL penalty.
-  4. ``GFPOTrainer``: Critic-free Group Filtered / Length-Efficiency Policy
+  4. ``DrGRPOTrainer``: Dr. GRPO (Understanding R1-Zero-Like Training, 2025)
+     removing 1/|o_i| length normalization bias (fixed max_len denominator) and
+     1/std difficulty reweighting (unnormalized centered advantage r_i - mu_G).
+  5. ``DAPOTrainer``: DAPO (ByteDance Seed, 2025) combining Asymmetric
+     Clip-Higher (eps_low=0.20, eps_high=0.28), Dynamic Sampling (filtering
+     zero-variance all-0/all-1 prompt groups), and token-level PG loss.
+  6. ``GFPOTrainer``: Critic-free Group Filtered / Length-Efficiency Policy
      Optimization curbing reasoning verbosity inflation without hurting accuracy.
 """
 
@@ -55,6 +62,10 @@ class TrainConfig:
     gfpo_keep_ratio: float = 0.5
     gfpo_nop_weight: float = 1.5
     gfpo_len_bonus: float = 0.35
+    # DAPO-specific Asymmetric Clip-Higher & Dynamic Sampling controls
+    dapo_clip_low: float = 0.20
+    dapo_clip_high: float = 0.28
+    dapo_max_oversample_rounds: int = 4
     seed: int = 42
 
 
@@ -75,6 +86,23 @@ def compute_grpo_advantages(
     std = np.std(r, axis=-1, keepdims=True)
     centered = r - mean
     adv = np.where(std > 1e-12, centered / (std + eps), 0.0)
+    return adv[0] if squeeze else adv
+
+
+def compute_drgrpo_advantages(rewards: np.ndarray) -> np.ndarray:
+    """Dr. GRPO unbiased group-centered advantage without 1/std difficulty scaling.
+
+    For each prompt group ``r = (r_1, ..., r_G)``:
+        ``A_i = r_i - mean(r)``
+    Eliminates per-question difficulty reweighting while preserving exact zero
+    mean per group and exact zero gradient on uniform-reward groups.
+    """
+    r = np.asarray(rewards, dtype=np.float64)
+    squeeze = r.ndim == 1
+    if squeeze:
+        r = r[None, :]
+    mean = np.mean(r, axis=-1, keepdims=True)
+    adv = r - mean
     return adv[0] if squeeze else adv
 
 
@@ -195,11 +223,22 @@ def ppo_clipped_surrogate_loss_and_dlogits(
     advantages: np.ndarray,
     *,
     clip_eps: float = 0.2,
+    clip_eps_low: float | None = None,
+    clip_eps_high: float | None = None,
     kl_beta: float = 0.03,
     entropy_coef: float = 0.008,
     use_clipping: bool = True,
+    norm_mode: str = "token_mean",
 ) -> tuple[float, dict[str, np.ndarray], dict[str, float]]:
-    """Exact forward + analytical backward for PPO/GRPO/GFPO clipped surrogate + Schulman KL."""
+    """Exact forward + analytical backward for PPO/GRPO/Dr.GRPO/DAPO/GFPO surrogate + Schulman KL.
+
+    Supports:
+      - Asymmetric Clip-Higher bounds (``clip_eps_low``, ``clip_eps_high``) for DAPO.
+      - Fixed-constant length-unbiased denominator (``norm_mode="fixed_const"``,
+        dividing PG objective by ``B * max_len``) for Dr. GRPO.
+      - Token-level normalization (``norm_mode="token_mean"``, dividing by active
+        token count ``sum(mask)``) for PPO, GRPO, DAPO, and GFPO.
+    """
     chosen_logp, logits, cache = policy.log_probs(features, actions)
     logp_all = log_softmax(logits, axis=-1)
     probs = np.exp(logp_all)
@@ -215,8 +254,16 @@ def ppo_clipped_surrogate_loss_and_dlogits(
             "entropy": 0.0,
             "clip_frac": 0.0,
         }
-    norm = total_mask
-    clip_eps = max(0.0, float(clip_eps))
+    active_norm = total_mask
+    if norm_mode == "fixed_const":
+        pg_norm = float(bsz * seq_len)
+    elif norm_mode == "token_mean":
+        pg_norm = active_norm
+    else:
+        raise ValueError(f"Unsupported norm_mode: {norm_mode!r}")
+
+    eps_low = max(0.0, float(clip_eps if clip_eps_low is None else clip_eps_low))
+    eps_high = max(0.0, float(clip_eps if clip_eps_high is None else clip_eps_high))
     kl_beta = max(0.0, float(kl_beta))
 
     # Importance sampling ratio rho = pi_theta / pi_old
@@ -224,46 +271,46 @@ def ppo_clipped_surrogate_loss_and_dlogits(
     rho = np.exp(log_ratio)
 
     if use_clipping:
-        rho_clip = np.clip(rho, 1.0 - clip_eps, 1.0 + clip_eps)
+        rho_clip = np.clip(rho, 1.0 - eps_low, 1.0 + eps_high)
         surr1 = rho * advantages
         surr2 = rho_clip * advantages
         # Exact clipped indicator: zero-advantage tokens are never marked clipped
         clipped = (
-            ((advantages > 0.0) & (rho > 1.0 + clip_eps))
-            | ((advantages < 0.0) & (rho < 1.0 - clip_eps))
+            ((advantages > 0.0) & (rho > 1.0 + eps_high))
+            | ((advantages < 0.0) & (rho < 1.0 - eps_low))
         )
         unclipped = ~clipped
         pg_obj = np.minimum(surr1, surr2)
-        d_pg_d_logp = np.where(unclipped, -rho * advantages, 0.0) * mask / norm
-        clip_frac = float(np.sum(clipped * mask) / norm)
+        d_pg_d_logp = np.where(unclipped, -rho * advantages, 0.0) * mask / pg_norm
+        clip_frac = float(np.sum(clipped * mask) / active_norm)
     else:
         pg_obj = chosen_logp * advantages
-        d_pg_d_logp = (-advantages) * mask / norm
+        d_pg_d_logp = (-advantages) * mask / pg_norm
         clip_frac = 0.0
 
-    pg_loss = -float(np.sum(pg_obj * mask) / norm)
+    pg_loss = -float(np.sum(pg_obj * mask) / pg_norm)
 
-    # Exact unbiased Schulman k3 KL penalty
+    # Exact unbiased Schulman k3 KL penalty (evaluated over active tokens)
     kl_tok, d_kl_d_logp = schulman_kl_estimator(chosen_logp, ref_logps)
-    mean_kl = float(np.sum(kl_tok * mask) / norm)
+    mean_kl = float(np.sum(kl_tok * mask) / active_norm)
     kl_loss = kl_beta * mean_kl
 
-    # Entropy regularization
-    ent_tok = -np.sum(probs * logp_all, axis=-1)
-    mean_ent = float(np.sum(ent_tok * mask) / norm)
+    # Exact policy Shannon entropy H(pi_theta) >= 0 over active tokens
+    ent_tok = np.maximum(0.0, -np.sum(probs * logp_all, axis=-1))
+    mean_ent = float(np.sum(ent_tok * mask) / active_norm)
     ent_loss = -entropy_coef * mean_ent
 
     total_loss = float(pg_loss + kl_loss + ent_loss)
 
     # Combine analytical gradients into dL / d_logits
-    d_chosen_logp = d_pg_d_logp + (kl_beta * d_kl_d_logp * mask / norm)
+    d_chosen_logp = d_pg_d_logp + (kl_beta * d_kl_d_logp * mask / active_norm)
     d_logits = -d_chosen_logp[:, :, None] * probs
     b_idx = np.arange(bsz)[:, None]
     t_idx = np.arange(seq_len)[None, :]
     d_logits[b_idx, t_idx, actions] += d_chosen_logp
 
     if entropy_coef != 0.0:
-        d_logits += (entropy_coef * mask / norm)[:, :, None] * probs * (
+        d_logits += (entropy_coef * mask / active_norm)[:, :, None] * probs * (
             logp_all + ent_tok[:, :, None]
         )
 
@@ -297,16 +344,23 @@ def evaluate_policy(
             "mean_effective_len": 0.0,
             "mean_nops": 0.0,
             "solved_mean_len": 0.0,
+            "policy_entropy": 0.0,
             "n_tasks": 0.0,
         }
     features = np.stack([t.features for t in eval_set], axis=0)
-    actions, _, _, _ = policy.sample(
+    actions, mask, _, _ = policy.sample(
         features,
         max_len=env.max_len,
         halt_id=env.halt_id,
         rng=rng,
         temperature=temperature,
     )
+    # Exact token-level Shannon entropy H(pi_theta) across evaluated trajectories
+    _, logits, _ = policy.log_probs(features, actions)
+    logp_all = log_softmax(logits, axis=-1)
+    probs = np.exp(logp_all)
+    ent_tok = np.maximum(0.0, -np.sum(probs * logp_all, axis=-1))
+    mean_entropy = float(np.sum(ent_tok * mask) / max(1.0, float(np.sum(mask))))
 
     solved_flags: list[float] = []
     rewards: list[float] = []
@@ -335,6 +389,7 @@ def evaluate_policy(
         "mean_effective_len": float(np.mean(eff_lens)),
         "mean_nops": float(np.mean(nop_counts)),
         "solved_mean_len": float(np.mean(solved_lens)) if solved_lens else float(np.mean(total_lens)),
+        "policy_entropy": mean_entropy,
         "n_tasks": float(len(eval_set)),
     }
 
@@ -488,6 +543,10 @@ class _BaseRLVRTrainer:
             nop_counts[b] = float(res.nop_count)
             solved_flags[b] = 1.0 if res.solved else 0.0
 
+        rewards_g = rewards.reshape(n_p, g_size)
+        group_stds = np.std(rewards_g, axis=-1)
+        eff_group_ratio = float(np.mean(group_stds > 1e-12))
+
         return {
             "features": feats,
             "actions": actions,
@@ -495,10 +554,11 @@ class _BaseRLVRTrainer:
             "old_logps": old_logps,
             "ref_logps": ref_logps,
             "lengths": lengths,
-            "rewards": rewards.reshape(n_p, g_size),
+            "rewards": rewards_g,
             "ver_lens": ver_lens.reshape(n_p, g_size),
             "nop_counts": nop_counts.reshape(n_p, g_size),
             "solved_flags": solved_flags.reshape(n_p, g_size),
+            "effective_group_ratio": eff_group_ratio,
         }
 
     def _update_step(self, batch: dict[str, Any], step: int) -> dict[str, float]:
@@ -514,11 +574,14 @@ class _BaseRLVRTrainer:
         eval_mean_reward: list[float] = []
         eval_mean_len: list[float] = []
         eval_mean_nops: list[float] = []
+        eval_entropy: list[float] = []
 
         train_reward: list[float] = []
         train_kl: list[float] = []
+        train_entropy: list[float] = []
         train_len: list[float] = []
         train_nops: list[float] = []
+        train_eff_group_ratio: list[float] = []
 
         # Step 0 evaluation before any RL updates
         init_eval = evaluate_policy(self.env, self.policy)
@@ -527,6 +590,7 @@ class _BaseRLVRTrainer:
         eval_mean_reward.append(init_eval["mean_reward"])
         eval_mean_len.append(init_eval["mean_len"])
         eval_mean_nops.append(init_eval["mean_nops"])
+        eval_entropy.append(init_eval["policy_entropy"])
 
         for step in range(1, cfg.steps + 1):
             batch = self._sample_grouped_batch()
@@ -534,8 +598,10 @@ class _BaseRLVRTrainer:
 
             train_reward.append(float(np.mean(batch["rewards"])))
             train_kl.append(float(stats["kl"]))
+            train_entropy.append(float(stats["entropy"]))
             train_len.append(float(np.mean(batch["ver_lens"])))
             train_nops.append(float(np.mean(batch["nop_counts"])))
+            train_eff_group_ratio.append(float(batch.get("effective_group_ratio", 0.0)))
 
             if step % cfg.eval_interval == 0 or step == cfg.steps:
                 ev = evaluate_policy(self.env, self.policy)
@@ -544,6 +610,7 @@ class _BaseRLVRTrainer:
                 eval_mean_reward.append(ev["mean_reward"])
                 eval_mean_len.append(ev["mean_len"])
                 eval_mean_nops.append(ev["mean_nops"])
+                eval_entropy.append(ev["policy_entropy"])
 
         wall_time = float(time.perf_counter() - t0)
         final_eval = evaluate_policy(self.env, self.policy)
@@ -558,10 +625,14 @@ class _BaseRLVRTrainer:
             "eval_mean_reward": eval_mean_reward,
             "eval_mean_len": eval_mean_len,
             "eval_mean_nops": eval_mean_nops,
+            "eval_entropy": eval_entropy,
             "train_reward": train_reward,
             "train_kl": train_kl,
+            "train_entropy": train_entropy,
             "train_len": train_len,
             "train_nops": train_nops,
+            "train_eff_group_ratio": train_eff_group_ratio,
+            "mean_eff_group_ratio": float(np.mean(train_eff_group_ratio)) if train_eff_group_ratio else 0.0,
             "initial_eval": init_eval,
             "final_eval": final_eval,
             "wall_time_sec": wall_time,
@@ -788,6 +859,154 @@ class GFPOTrainer(_BaseRLVRTrainer):
                 kl_beta=cfg.kl_beta,
                 entropy_coef=cfg.entropy_coef,
                 use_clipping=True,
+            )
+            self.opt.step(self.policy.params, grads, lr=lr)
+
+        return last_stats
+
+
+class DrGRPOTrainer(_BaseRLVRTrainer):
+    """Dr. GRPO: Unbiased Group Relative Policy Optimization (Liu et al., 2025).
+
+    Removes two systematic optimization biases from vanilla GRPO:
+      1. **Length-Normalization Bias**: replaces variable per-sequence / active
+         token denominators with a fixed constant ``B * max_len``
+         (``norm_mode="fixed_const"``) so long incorrect rollouts are not
+         under-penalized.
+      2. **Difficulty-Scaling Bias**: removes ``1 / std(r_G)`` advantage
+         normalization, using exact centered advantage ``r_i - mean(r_G)``.
+    """
+
+    algo_name = "drgrpo"
+
+    def _update_step(self, batch: dict[str, Any], step: int) -> dict[str, float]:
+        cfg = self.config
+        adv_group = compute_drgrpo_advantages(batch["rewards"])
+        adv_flat = adv_group.reshape(-1)
+        adv_tok = np.broadcast_to(adv_flat[:, None], batch["actions"].shape)
+
+        lr = self.opt.cosine_lr(step, cfg.steps)
+        last_stats: dict[str, float] = {"kl": 0.0, "entropy": 0.0, "loss": 0.0}
+
+        for _ in range(cfg.ppo_epochs):
+            _, grads, last_stats = ppo_clipped_surrogate_loss_and_dlogits(
+                self.policy,
+                batch["features"],
+                batch["actions"],
+                batch["mask"],
+                batch["old_logps"],
+                batch["ref_logps"],
+                adv_tok,
+                clip_eps=cfg.clip_eps,
+                kl_beta=cfg.kl_beta,
+                entropy_coef=cfg.entropy_coef,
+                use_clipping=True,
+                norm_mode="fixed_const",
+            )
+            self.opt.step(self.policy.params, grads, lr=lr)
+
+        return last_stats
+
+
+class DAPOTrainer(_BaseRLVRTrainer):
+    """DAPO: Decoupled Clip and Dynamic Sampling Policy Optimization (ByteDance Seed, 2025).
+
+    Combines three key mechanisms on top of critic-free GRPO:
+      1. **Asymmetric Clip-Higher**: ``clip_eps_low = 0.20, clip_eps_high = 0.28``
+         to let low-probability exploratory reasoning tokens climb more freely
+         and resist policy entropy collapse.
+      2. **Dynamic Sampling**: oversamples and filters out zero-variance prompt
+         groups (all-0 or all-1 rewards) so gradient batches maintain near-100%
+         effective non-zero preference signal.
+      3. **Token-Level Policy Gradient Loss** over active tokens.
+    """
+
+    algo_name = "dapo"
+
+    def _sample_grouped_batch(self) -> dict[str, Any]:
+        """Dynamic Sampling: filter out zero-variance (all-0 / all-1) prompt groups."""
+        cfg = self.config
+        n_target = cfg.prompts_per_step
+        g_size = cfg.group_size
+
+        kept_groups: list[dict[str, np.ndarray]] = []
+        fallback_groups: list[dict[str, np.ndarray]] = []
+        max_rounds = max(1, int(cfg.dapo_max_oversample_rounds))
+
+        for _round in range(max_rounds):
+            raw = super()._sample_grouped_batch()
+            n_p = raw["rewards"].shape[0]
+            for g in range(n_p):
+                sl = slice(g * g_size, (g + 1) * g_size)
+                grp = {
+                    "features": raw["features"][sl],
+                    "actions": raw["actions"][sl],
+                    "mask": raw["mask"][sl],
+                    "old_logps": raw["old_logps"][sl],
+                    "ref_logps": raw["ref_logps"][sl],
+                    "lengths": raw["lengths"][sl],
+                    "rewards": raw["rewards"][g : g + 1],
+                    "ver_lens": raw["ver_lens"][g : g + 1],
+                    "nop_counts": raw["nop_counts"][g : g + 1],
+                    "solved_flags": raw["solved_flags"][g : g + 1],
+                }
+                if float(np.std(raw["rewards"][g])) > 1e-12:
+                    kept_groups.append(grp)
+                else:
+                    fallback_groups.append(grp)
+                if len(kept_groups) >= n_target:
+                    break
+            if len(kept_groups) >= n_target:
+                break
+
+        selected = kept_groups[:n_target]
+        if len(selected) < n_target:
+            need = n_target - len(selected)
+            selected.extend(fallback_groups[:need])
+
+        rewards_g = np.concatenate([g["rewards"] for g in selected], axis=0)
+        group_stds = np.std(rewards_g, axis=-1)
+        eff_group_ratio = float(np.mean(group_stds > 1e-12))
+
+        return {
+            "features": np.concatenate([g["features"] for g in selected], axis=0),
+            "actions": np.concatenate([g["actions"] for g in selected], axis=0),
+            "mask": np.concatenate([g["mask"] for g in selected], axis=0),
+            "old_logps": np.concatenate([g["old_logps"] for g in selected], axis=0),
+            "ref_logps": np.concatenate([g["ref_logps"] for g in selected], axis=0),
+            "lengths": np.concatenate([g["lengths"] for g in selected], axis=0),
+            "rewards": rewards_g,
+            "ver_lens": np.concatenate([g["ver_lens"] for g in selected], axis=0),
+            "nop_counts": np.concatenate([g["nop_counts"] for g in selected], axis=0),
+            "solved_flags": np.concatenate([g["solved_flags"] for g in selected], axis=0),
+            "effective_group_ratio": eff_group_ratio,
+        }
+
+    def _update_step(self, batch: dict[str, Any], step: int) -> dict[str, float]:
+        cfg = self.config
+        adv_group = compute_grpo_advantages(batch["rewards"])
+        adv_flat = adv_group.reshape(-1)
+        adv_tok = np.broadcast_to(adv_flat[:, None], batch["actions"].shape)
+
+        lr = self.opt.cosine_lr(step, cfg.steps)
+        last_stats: dict[str, float] = {"kl": 0.0, "entropy": 0.0, "loss": 0.0}
+
+        for _ in range(cfg.ppo_epochs):
+            _, grads, last_stats = ppo_clipped_surrogate_loss_and_dlogits(
+                self.policy,
+                batch["features"],
+                batch["actions"],
+                batch["mask"],
+                batch["old_logps"],
+                batch["ref_logps"],
+                adv_tok,
+                clip_eps=cfg.clip_eps,
+                clip_eps_low=cfg.dapo_clip_low,
+                clip_eps_high=cfg.dapo_clip_high,
+                kl_beta=cfg.kl_beta,
+                entropy_coef=cfg.entropy_coef,
+                use_clipping=True,
+                norm_mode="token_mean",
             )
             self.opt.step(self.policy.params, grads, lr=lr)
 

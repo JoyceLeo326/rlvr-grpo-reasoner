@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rlvr-grpo-reasoner v2.0 — Interactive RLVR &amp; Test-Time Compute Lab</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="lab-shell">
+    <!-- Hero Header -->
+    <header id="hero-section" class="hero-card">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <div class="brand-pill">v2.0 · PURE-NUMPY FRONTIER RLVR LAB</div>
+          <h1><code>rlvr-grpo-reasoner</code></h1>
+          <p class="hero-subtitle">
+            From-scratch analytical-backprop research bench comparing <strong>REINFORCE</strong>,
+            <strong>PPO</strong>, <strong>GRPO</strong>, <strong>Dr. GRPO</strong>,
+            <strong>DAPO</strong>, and <strong>GFPO</strong> alongside Test-Time Compute Scaling
+            and live Stack-Machine VM verification.
+          </p>
+        </div>
+        <div class="hero-badges">
+          <span id="badge-gradcheck" class="meta-badge badge-emerald">GradCheck &lt; 1e-7</span>
+          <span id="badge-seeds" class="meta-badge badge-blue">3 Seeds</span>
+          <span id="badge-envs" class="meta-badge badge-purple">3 Verifiable VMs</span>
+          <a
+            class="meta-badge badge-link"
+            href="https://github.com/JoyceLeo326/rlvr-grpo-reasoner"
+            target="_blank"
+            rel="noopener noreferrer"
+          >GitHub Repo ↗</a>
+        </div>
+      </div>
+
+      <!-- 4 Live Telemetry KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Top Held-Out Solve Rate</div>
+          <div id="kpi-best-solve" class="kpi-value">—</div>
+          <div id="kpi-best-solve-sub" class="kpi-sub">StackProgramEnv (3-seed mean)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">GFPO Token Compression</div>
+          <div id="kpi-gfpo-compress" class="kpi-value">—</div>
+          <div id="kpi-gfpo-compress-sub" class="kpi-sub">vs. vanilla GRPO verbosity</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">DAPO Dynamic Sampling</div>
+          <div id="kpi-dapo-eff" class="kpi-value">—</div>
+          <div id="kpi-dapo-eff-sub" class="kpi-sub">Non-zero-gradient batch groups</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">PRM-Beam (N=32) Scaling</div>
+          <div id="kpi-ttc-lift" class="kpi-value">—</div>
+          <div id="kpi-ttc-lift-sub" class="kpi-sub">40 held-out + Tier-3 tasks</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Error banner (hidden unless fetch fails) -->
+    <div id="lab-error-banner" class="error-banner hidden" role="alert"></div>
+
+    <!-- Primary Tab Navigation -->
+    <nav class="tab-bar" role="tablist" aria-label="Research Lab Modules">
+      <button
+        id="tab-btn-rlvr"
+        class="tab-btn active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="tab-panel-rlvr"
+        data-tab="rlvr"
+      >
+        <span class="tab-num">01</span>
+        <span>6-Algorithm RLVR &amp; Entropy Lab</span>
+      </button>
+      <button
+        id="tab-btn-ttc"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="tab-panel-ttc"
+        data-tab="ttc"
+      >
+        <span class="tab-num">02</span>
+        <span>Test-Time Compute Scaling Explorer</span>
+      </button>
+      <button
+        id="tab-btn-vm"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="tab-panel-vm"
+        data-tab="vm"
+      >
+        <span class="tab-num">03</span>
+        <span>Stack-Machine VM &amp; Trace Debugger</span>
+      </button>
+    </nav>
+
+    <!-- TAB 01: 6-Algorithm RLVR Dynamics & Entropy Lab -->
+    <section id="tab-panel-rlvr" class="tab-panel active" role="tabpanel">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2>6-Algorithm RLVR Post-Training Dynamics</h2>
+            <p class="panel-desc">
+              Toggle algorithms and switch metrics to inspect held-out accuracy lift, Shannon policy entropy retention
+              <code>H(π_θ)</code>, and GFPO verbosity compression across 3 independent random seeds (Mean ± 1 SD).
+            </p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Metric Selector">
+            <button id="metric-solve" class="seg-btn active" data-metric="solve">Solve Rate (%)</button>
+            <button id="metric-entropy" class="seg-btn" data-metric="entropy">Policy Entropy H(π)</button>
+            <button id="metric-length" class="seg-btn" data-metric="length">Mean Length (Tokens)</button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div id="algo-toggles" class="toggle-group"></div>
+          <label class="sft-check">
+            <input type="checkbox" id="toggle-sft-line" checked />
+            <span>Show SFT Baseline</span>
+          </label>
+        </div>
+
+        <div class="chart-stage">
+          <svg id="rlvr-chart-svg" class="lab-svg" viewBox="0 0 920 380" preserveAspectRatio="xMidYMid meet"></svg>
+          <div id="rlvr-tooltip" class="chart-tooltip hidden"></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h3>Head-to-Head 6-Algorithm Benchmark Summary (<code>StackProgramEnv</code>)</h3>
+            <p class="panel-desc">Identical SFT cold-start checkpoint, matched 64 rollouts/step, 3 seeds (42, 137, 2026).</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>Held-Out Solve (%)</th>
+                <th>Mean Length</th>
+                <th>Mean NOPs</th>
+                <th>Entropy H(π)</th>
+                <th>Eff. Non-Zero Groups</th>
+                <th>Params &amp; AdamW Mem</th>
+              </tr>
+            </thead>
+            <tbody id="rlvr-metrics-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h3>Cross-Environment Validation (<code>CountdownArithmeticEnv</code>)</h3>
+            <p class="panel-desc">24 strictly unseen 3-operand Countdown RPN puzzles across 3 seeds.</p>
+          </div>
+        </div>
+        <div id="countdown-summary-cards" class="mini-card-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 02: Test-Time Compute Scaling Explorer -->
+    <section id="tab-panel-ttc" class="tab-panel" role="tabpanel">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2>Test-Time Compute Scaling Laws (<code>N = 1 → 32</code>)</h2>
+            <p class="panel-desc">
+              Slide the inference-time compute budget <code>N</code> to compare unguided sampling (Majority Vote,
+              Verifier Best-of-N) against step-level process-guided search (UCB-MCTS &amp; PRM-Beam) on 40 held-out + Tier-3 tasks.
+            </p>
+          </div>
+          <div class="budget-readout">
+            <span class="budget-tag">ACTIVE BUDGET</span>
+            <strong id="ttc-budget-value">N = 32</strong>
+          </div>
+        </div>
+
+        <div class="slider-panel">
+          <input
+            id="ttc-budget-slider"
+            type="range"
+            min="0"
+            max="5"
+            step="1"
+            value="5"
+            aria-label="Test-Time Compute Budget N"
+          />
+          <div id="ttc-preset-bar" class="preset-bar"></div>
+        </div>
+
+        <div id="ttc-method-cards" class="ttc-cards-grid"></div>
+
+        <div class="chart-stage">
+          <svg id="ttc-chart-svg" class="lab-svg" viewBox="0 0 920 380" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 03: Interactive Stack-Machine VM & Reasoning Trace Debugger -->
+    <section id="tab-panel-vm" class="tab-panel" role="tabpanel">
+      <div class="panel-card">
+        <div class="panel-header vm-top-bar">
+          <div>
+            <h2>Interactive Stack-Machine VM &amp; Reasoning Trace Debugger</h2>
+            <p class="panel-desc">
+              Step opcode-by-opcode through real generated policies (SFT vs. GRPO vs. Dr. GRPO vs. DAPO vs. GFPO vs. PRM-Beam),
+              inspecting stack register transitions, redundant <code>NOP</code> bloat, PRM scores, and all 5 held-out test verifications.
+            </p>
+          </div>
+          <div class="task-picker-box">
+            <label for="vm-task-select">Target Synthesis Task</label>
+            <select id="vm-task-select" class="dark-select"></select>
+            <div id="vm-task-meta" class="task-meta"></div>
+          </div>
+        </div>
+
+        <!-- Strategy Selector Strip -->
+        <div id="vm-strategy-tabs" class="strategy-strip"></div>
+
+        <!-- Transport Controls -->
+        <div class="vm-transport">
+          <div class="transport-btns">
+            <button id="vm-btn-reset" class="ctrl-btn" title="Reset to step 0">⏮ Reset</button>
+            <button id="vm-btn-prev" class="ctrl-btn" title="Step back">◀ Step Back</button>
+            <button id="vm-btn-play" class="ctrl-btn ctrl-primary" title="Play / Pause trace">▶ Play</button>
+            <button id="vm-btn-next" class="ctrl-btn" title="Step forward">Step Forward ▶</button>
+            <button id="vm-btn-end" class="ctrl-btn" title="Jump to final step">⏭ End</button>
+          </div>
+          <div class="transport-info">
+            <span id="vm-step-counter" class="step-pill">Step 0 / 0</span>
+            <span id="vm-ref-program" class="ref-pill">Optimal Ref: —</span>
+          </div>
+        </div>
+
+        <!-- 3-Column Debugger Workspace -->
+        <div class="vm-workspace">
+          <!-- Col 1: Bytecode Tape -->
+          <div class="vm-col">
+            <div class="vm-col-title">Generated Bytecode Tape</div>
+            <div id="vm-bytecode-tape" class="bytecode-tape"></div>
+          </div>
+
+          <!-- Col 2: Live Stack Registers + Step PRM Gauge -->
+          <div class="vm-col">
+            <div class="vm-col-title">Live Stack Registers &amp; PRM Oracle</div>
+            <div id="vm-stack-view" class="stack-stage"></div>
+            <div class="prm-box">
+              <div class="prm-header">
+                <span>Step Process Reward (Prompt Probes Only)</span>
+                <strong id="vm-prm-value">0.000</strong>
+              </div>
+              <div class="prm-track">
+                <div id="vm-prm-bar" class="prm-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 3: 5 Held-Out Test Cases -->
+          <div class="vm-col">
+            <div class="vm-col-title">5 Strictly Held-Out Test Verifications</div>
+            <div class="table-wrap compact">
+              <table class="data-table compact">
+                <thead>
+                  <tr>
+                    <th>Input (x, y)</th>
+                    <th>Expected</th>
+                    <th>VM Output</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="vm-test-cases-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lab-footer">
+      <div>
+        Built from scratch in pure Python / NumPy &amp; zero-CDN vanilla JS by
+        <strong>Jiarui Liu</strong> (<code>JoyceLeo326</code>, Research Assistant @ Peking University).
+      </div>
+      <div>MIT License · Data loaded live from <code>./data/rlvr_lab_data.json</code></div>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

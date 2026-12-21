@@ -1,11 +1,14 @@
 """rlvr-grpo-reasoner: From-scratch RLVR, GRPO, GFPO & Test-Time Compute Scaling."""
 
 from rlvr.algorithms import (
+    DAPOTrainer,
+    DrGRPOTrainer,
     GFPOTrainer,
     GRPOTrainer,
     PPOTrainer,
     REINFORCETrainer,
     TrainConfig,
+    compute_drgrpo_advantages,
     compute_gfpo_advantages,
     compute_grpo_advantages,
     evaluate_policy,
@@ -37,7 +40,7 @@ from rlvr.ttc import (
     verifier_best_of_n,
 )
 
-__version__ = "0.1.0"
+__version__ = "2.0.0"
 
 __all__ = [
     "__version__",
@@ -55,12 +58,15 @@ __all__ = [
     "numerical_gradient_check",
     "TrainConfig",
     "compute_grpo_advantages",
+    "compute_drgrpo_advantages",
     "compute_gfpo_advantages",
     "evaluate_policy",
     "run_sft_warmstart",
     "REINFORCETrainer",
     "PPOTrainer",
     "GRPOTrainer",
+    "DrGRPOTrainer",
+    "DAPOTrainer",
     "GFPOTrainer",
     "TTCResult",
     "greedy_decode",

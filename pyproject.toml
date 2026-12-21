@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rlvr-grpo-reasoner"
-version = "0.1.0"
-description = "From-scratch NumPy research framework for RLVR, GRPO, GFPO, and Test-Time Compute Scaling on programmatically verifiable reasoning environments."
+version = "2.0.0"
+description = "From-scratch NumPy research framework for RLVR, GRPO, Dr. GRPO, DAPO, GFPO, and Test-Time Compute Scaling on programmatically verifiable reasoning environments."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"

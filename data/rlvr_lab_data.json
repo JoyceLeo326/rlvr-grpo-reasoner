@@ -1,0 +1,6875 @@
+{
+  "metadata": {
+    "framework": "rlvr-grpo-reasoner",
+    "version": "2.0.0",
+    "timestamp_utc": "2026-12-21T04:40:46.814028+00:00",
+    "python_version": "3.11.9",
+    "numpy_version": "2.4.6",
+    "seeds": [
+      42,
+      137,
+      2026
+    ],
+    "hidden_dim": 40,
+    "embed_dim": 14,
+    "stack_steps": 110,
+    "countdown_steps": 90,
+    "total_wall_time_sec": 77.42854360000001
+  },
+  "gradcheck": {
+    "passed": true,
+    "policy_max_rel_err": 6.809922716676173e-08,
+    "policy_max_abs_err": 1.553482342764312e-11,
+    "critic_max_rel_err": 5.278027772339247e-07
+  },
+  "stack_benchmark": {
+    "env": "StackProgramEnv",
+    "n_train_tasks": 48,
+    "n_eval_tasks": 24,
+    "sft_baseline": {
+      "solve_rate_mean": 0.2916666666666667,
+      "solve_rate_std": 0.03402069087198858,
+      "valid_syntax_mean": 0.9861111111111112,
+      "mean_len_mean": 8.291666666666666,
+      "mean_len_std": 0.2568505834570407,
+      "mean_nops_mean": 2.986111111111111,
+      "mean_nops_std": 0.019641855032959586,
+      "policy_entropy_mean": 0.771952147379363,
+      "policy_entropy_std": 0.07853915189276571
+    },
+    "algorithms": {
+      "reinforce": {
+        "policy_params": 14309,
+        "critic_params": 0,
+        "total_params": 14309,
+        "memory_kb": 335.37,
+        "eval_steps": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110
+        ],
+        "eval_solve_rate_mean": [
+          0.29167,
+          0.29167,
+          0.30556,
+          0.33333,
+          0.34722,
+          0.41667,
+          0.43056,
+          0.51389,
+          0.55556,
+          0.56944,
+          0.56944,
+          0.56944
+        ],
+        "eval_solve_rate_std": [
+          0.03402,
+          0.03402,
+          0.05197,
+          0.05893,
+          0.08562,
+          0.06804,
+          0.01964,
+          0.03928,
+          0.01964,
+          0.01964,
+          0.01964,
+          0.01964
+        ],
+        "eval_mean_len_mean": [
+          8.2917,
+          7.875,
+          7.7778,
+          8.9028,
+          7.875,
+          8.0833,
+          8.1806,
+          7.7222,
+          7.7917,
+          8.3611,
+          8.1944,
+          8.1944
+        ],
+        "eval_mean_len_std": [
+          0.2569,
+          0.3834,
+          0.6687,
+          0.8775,
+          0.1701,
+          0.3923,
+          0.3087,
+          0.2598,
+          0.2357,
+          0.2893,
+          0.3869,
+          0.2265
+        ],
+        "eval_mean_nops_mean": [
+          2.9861,
+          2.7639,
+          2.5694,
+          3.9583,
+          2.9306,
+          2.9722,
+          2.9861,
+          2.6389,
+          2.625,
+          3.1111,
+          2.9722,
+          2.9722
+        ],
+        "eval_entropy_mean": [
+          0.77195,
+          0.72009,
+          0.7901,
+          0.70533,
+          0.66988,
+          0.5978,
+          0.57415,
+          0.54588,
+          0.52094,
+          0.47917,
+          0.46746,
+          0.4581
+        ],
+        "eval_entropy_std": [
+          0.07854,
+          0.07542,
+          0.09322,
+          0.1295,
+          0.12324,
+          0.09797,
+          0.11021,
+          0.11675,
+          0.11691,
+          0.1064,
+          0.10233,
+          0.09545
+        ],
+        "mean_eff_group_ratio_mean": 0.4727,
+        "mean_eff_group_ratio_std": 0.0319,
+        "final_solve_rate_mean": 0.56944,
+        "final_solve_rate_std": 0.01964,
+        "final_len_mean": 8.1944,
+        "final_len_std": 0.2265,
+        "final_nops_mean": 2.9722,
+        "final_nops_std": 0.1993,
+        "final_entropy_mean": 0.4581,
+        "final_entropy_std": 0.09545,
+        "wall_time_sec_mean": 1.557
+      },
+      "ppo": {
+        "policy_params": 14309,
+        "critic_params": 13981,
+        "total_params": 28290,
+        "memory_kb": 663.05,
+        "eval_steps": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110
+        ],
+        "eval_solve_rate_mean": [
+          0.29167,
+          0.19444,
+          0.31944,
+          0.375,
+          0.40278,
+          0.45833,
+          0.44444,
+          0.55556,
+          0.58333,
+          0.59722,
+          0.59722,
+          0.59722
+        ],
+        "eval_solve_rate_std": [
+          0.03402,
+          0.05197,
+          0.11948,
+          0.03402,
+          0.05197,
+          0.06804,
+          0.07082,
+          0.09821,
+          0.05893,
+          0.03928,
+          0.03928,
+          0.03928
+        ],
+        "eval_mean_len_mean": [
+          8.2917,
+          8.1111,
+          8.3611,
+          7.4583,
+          7.5833,
+          7.8056,
+          7.4167,
+          6.5972,
+          7.0833,
+          7.25,
+          7.6667,
+          7.5139
+        ],
+        "eval_mean_len_std": [
+          0.2569,
+          0.9874,
+          0.7331,
+          1.3894,
+          1.2698,
+          0.2643,
+          1.4818,
+          0.7267,
+          0.8382,
+          0.9483,
+          1.0801,
+          0.6942
+        ],
+        "eval_mean_nops_mean": [
+          2.9861,
+          3.4722,
+          3.2639,
+          2.6806,
+          2.4444,
+          2.8056,
+          2.3472,
+          1.5972,
+          1.9722,
+          2.25,
+          2.5,
+          2.375
+        ],
+        "eval_entropy_mean": [
+          0.77195,
+          0.65022,
+          0.56841,
+          0.50745,
+          0.4522,
+          0.39163,
+          0.36264,
+          0.33371,
+          0.35207,
+          0.33079,
+          0.313,
+          0.31249
+        ],
+        "eval_entropy_std": [
+          0.07854,
+          0.09653,
+          0.10663,
+          0.08146,
+          0.07315,
+          0.07592,
+          0.07058,
+          0.07411,
+          0.07959,
+          0.06919,
+          0.0816,
+          0.083
+        ],
+        "mean_eff_group_ratio_mean": 0.4595,
+        "mean_eff_group_ratio_std": 0.0311,
+        "final_solve_rate_mean": 0.59722,
+        "final_solve_rate_std": 0.03928,
+        "final_len_mean": 7.5139,
+        "final_len_std": 0.6942,
+        "final_nops_mean": 2.375,
+        "final_nops_std": 0.657,
+        "final_entropy_mean": 0.31249,
+        "final_entropy_std": 0.083,
+        "wall_time_sec_mean": 3.172
+      },
+      "grpo": {
+        "policy_params": 14309,
+        "critic_params": 0,
+        "total_params": 14309,
+        "memory_kb": 335.37,
+        "eval_steps": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110
+        ],
+        "eval_solve_rate_mean": [
+          0.29167,
+          0.22222,
+          0.23611,
+          0.33333,
+          0.34722,
+          0.5,
+          0.52778,
+          0.56944,
+          0.58333,
+          0.56944,
+          0.58333,
+          0.59722
+        ],
+        "eval_solve_rate_std": [
+          0.03402,
+          0.07857,
+          0.05197,
+          0.06804,
+          0.09821,
+          0.10206,
+          0.11948,
+          0.08562,
+          0.06804,
+          0.08562,
+          0.06804,
+          0.05197
+        ],
+        "eval_mean_len_mean": [
+          8.2917,
+          7.5,
+          6.8472,
+          7.6667,
+          7.6806,
+          7.8611,
+          8.3056,
+          7.8889,
+          7.5556,
+          7.7639,
+          7.6806,
+          7.6111
+        ],
+        "eval_mean_len_std": [
+          0.2569,
+          0.7273,
+          0.2933,
+          0.1361,
+          1.1468,
+          0.3216,
+          0.3747,
+          0.5635,
+          0.3216,
+          0.2598,
+          0.239,
+          0.2729
+        ],
+        "eval_mean_nops_mean": [
+          2.9861,
+          2.7917,
+          2.2917,
+          2.9861,
+          2.8056,
+          2.5972,
+          3.1667,
+          2.6111,
+          2.2917,
+          2.5278,
+          2.5139,
+          2.4722
+        ],
+        "eval_entropy_mean": [
+          0.77195,
+          0.74226,
+          0.76759,
+          0.59296,
+          0.55019,
+          0.46479,
+          0.39987,
+          0.38975,
+          0.36566,
+          0.35485,
+          0.3395,
+          0.3307
+        ],
+        "eval_entropy_std": [
+          0.07854,
+          0.08141,
+          0.18119,
+          0.1711,
+          0.17553,
+          0.11928,
+          0.11441,
+          0.13121,
+          0.12907,
+          0.09628,
+          0.08861,
+          0.08028
+        ],
+        "mean_eff_group_ratio_mean": 0.4375,
+        "mean_eff_group_ratio_std": 0.0752,
+        "final_solve_rate_mean": 0.59722,
+        "final_solve_rate_std": 0.05197,
+        "final_len_mean": 7.6111,
+        "final_len_std": 0.2729,
+        "final_nops_mean": 2.4722,
+        "final_nops_std": 0.2893,
+        "final_entropy_mean": 0.3307,
+        "final_entropy_std": 0.08028,
+        "wall_time_sec_mean": 2.121
+      },
+      "drgrpo": {
+        "policy_params": 14309,
+        "critic_params": 0,
+        "total_params": 14309,
+        "memory_kb": 335.37,
+        "eval_steps": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110
+        ],
+        "eval_solve_rate_mean": [
+          0.29167,
+          0.25,
+          0.31944,
+          0.38889,
+          0.40278,
+          0.48611,
+          0.44444,
+          0.55556,
+          0.56944,
+          0.59722,
+          0.61111,
+          0.61111
+        ],
+        "eval_solve_rate_std": [
+          0.03402,
+          0.09001,
+          0.01964,
+          0.07082,
+          0.10936,
+          0.07082,
+          0.10936,
+          0.03928,
+          0.07857,
+          0.03928,
+          0.01964,
+          0.07082
+        ],
+        "eval_mean_len_mean": [
+          8.2917,
+          7.4861,
+          8.5417,
+          8.0556,
+          7.5417,
+          8.6667,
+          7.625,
+          7.875,
+          7.6667,
+          7.7639,
+          7.7361,
+          7.9444
+        ],
+        "eval_mean_len_std": [
+          0.2569,
+          0.3943,
+          0.6133,
+          0.3269,
+          0.18,
+          0.7144,
+          0.3351,
+          0.6374,
+          0.2381,
+          0.3161,
+          0.2933,
+          0.3356
+        ],
+        "eval_mean_nops_mean": [
+          2.9861,
+          2.8056,
+          3.625,
+          2.875,
+          2.4167,
+          3.5833,
+          2.3611,
+          2.6806,
+          2.4444,
+          2.5694,
+          2.5,
+          2.7083
+        ],
+        "eval_entropy_mean": [
+          0.77195,
+          0.93483,
+          0.88485,
+          0.8548,
+          0.84349,
+          0.75483,
+          0.73857,
+          0.64178,
+          0.65446,
+          0.62089,
+          0.62083,
+          0.60686
+        ],
+        "eval_entropy_std": [
+          0.07854,
+          0.08887,
+          0.10762,
+          0.12924,
+          0.11065,
+          0.13175,
+          0.12185,
+          0.09705,
+          0.09143,
+          0.10866,
+          0.10135,
+          0.10243
+        ],
+        "mean_eff_group_ratio_mean": 0.4644,
+        "mean_eff_group_ratio_std": 0.0627,
+        "final_solve_rate_mean": 0.61111,
+        "final_solve_rate_std": 0.07082,
+        "final_len_mean": 7.9444,
+        "final_len_std": 0.3356,
+        "final_nops_mean": 2.7083,
+        "final_nops_std": 0.3281,
+        "final_entropy_mean": 0.60686,
+        "final_entropy_std": 0.10243,
+        "wall_time_sec_mean": 2.176
+      },
+      "dapo": {
+        "policy_params": 14309,
+        "critic_params": 0,
+        "total_params": 14309,
+        "memory_kb": 335.37,
+        "eval_steps": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110
+        ],
+        "eval_solve_rate_mean": [
+          0.29167,
+          0.31944,
+          0.43056,
+          0.5,
+          0.58333,
+          0.625,
+          0.65278,
+          0.72222,
+          0.72222,
+          0.72222,
+          0.72222,
+          0.72222
+        ],
+        "eval_solve_rate_std": [
+          0.03402,
+          0.05197,
+          0.07857,
+          0.09001,
+          0.0,
+          0.03402,
+          0.05197,
+          0.07082,
+          0.07082,
+          0.07082,
+          0.07082,
+          0.07082
+        ],
+        "eval_mean_len_mean": [
+          8.2917,
+          7.6667,
+          7.3194,
+          8.4444,
+          7.3194,
+          6.75,
+          7.0833,
+          7.2639,
+          6.8194,
+          6.8611,
+          6.7222,
+          6.7639
+        ],
+        "eval_mean_len_std": [
+          0.2569,
+          0.703,
+          0.828,
+          0.7731,
+          0.7587,
+          1.0903,
+          1.2981,
+          1.2621,
+          1.3001,
+          1.2249,
+          1.0548,
+          1.0455
+        ],
+        "eval_mean_nops_mean": [
+          2.9861,
+          2.7778,
+          2.2083,
+          3.25,
+          1.9167,
+          1.5278,
+          1.9167,
+          2.0694,
+          1.6389,
+          1.6667,
+          1.5,
+          1.5278
+        ],
+        "eval_entropy_mean": [
+          0.77195,
+          0.6116,
+          0.47481,
+          0.38422,
+          0.32648,
+          0.29133,
+          0.28804,
+          0.26087,
+          0.23094,
+          0.22215,
+          0.22257,
+          0.2197
+        ],
+        "eval_entropy_std": [
+          0.07854,
+          0.10807,
+          0.07829,
+          0.09139,
+          0.09325,
+          0.05598,
+          0.03875,
+          0.04129,
+          0.03726,
+          0.03628,
+          0.02803,
+          0.02807
+        ],
+        "mean_eff_group_ratio_mean": 0.9909,
+        "mean_eff_group_ratio_std": 0.0056,
+        "final_solve_rate_mean": 0.72222,
+        "final_solve_rate_std": 0.07082,
+        "final_len_mean": 6.7639,
+        "final_len_std": 1.0455,
+        "final_nops_mean": 1.5278,
+        "final_nops_std": 0.9558,
+        "final_entropy_mean": 0.2197,
+        "final_entropy_std": 0.02807,
+        "wall_time_sec_mean": 4.066
+      },
+      "gfpo": {
+        "policy_params": 14309,
+        "critic_params": 0,
+        "total_params": 14309,
+        "memory_kb": 335.37,
+        "eval_steps": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110
+        ],
+        "eval_solve_rate_mean": [
+          0.29167,
+          0.22222,
+          0.23611,
+          0.375,
+          0.44444,
+          0.45833,
+          0.5,
+          0.55556,
+          0.61111,
+          0.61111,
+          0.625,
+          0.63889
+        ],
+        "eval_solve_rate_std": [
+          0.03402,
+          0.10936,
+          0.05197,
+          0.05893,
+          0.05197,
+          0.06804,
+          0.03402,
+          0.01964,
+          0.03928,
+          0.03928,
+          0.05893,
+          0.05197
+        ],
+        "eval_mean_len_mean": [
+          8.2917,
+          7.0694,
+          6.7361,
+          5.5,
+          5.3056,
+          5.1944,
+          5.0833,
+          5.1667,
+          5.2222,
+          5.1667,
+          5.3056,
+          5.3056
+        ],
+        "eval_mean_len_std": [
+          0.2569,
+          0.4594,
+          0.8742,
+          0.36,
+          0.2187,
+          0.2833,
+          0.3118,
+          0.18,
+          0.1039,
+          0.18,
+          0.0786,
+          0.1416
+        ],
+        "eval_mean_nops_mean": [
+          2.9861,
+          2.2361,
+          1.5972,
+          0.3333,
+          0.1667,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "eval_entropy_mean": [
+          0.77195,
+          0.80575,
+          0.83082,
+          0.68842,
+          0.58755,
+          0.45972,
+          0.40879,
+          0.30756,
+          0.28215,
+          0.26137,
+          0.26523,
+          0.27209
+        ],
+        "eval_entropy_std": [
+          0.07854,
+          0.07985,
+          0.12891,
+          0.14968,
+          0.19407,
+          0.09328,
+          0.07655,
+          0.05538,
+          0.0486,
+          0.05443,
+          0.04796,
+          0.0611
+        ],
+        "mean_eff_group_ratio_mean": 0.4765,
+        "mean_eff_group_ratio_std": 0.0263,
+        "final_solve_rate_mean": 0.63889,
+        "final_solve_rate_std": 0.05197,
+        "final_len_mean": 5.3056,
+        "final_len_std": 0.1416,
+        "final_nops_mean": 0.0,
+        "final_nops_std": 0.0,
+        "final_entropy_mean": 0.27209,
+        "final_entropy_std": 0.0611,
+        "wall_time_sec_mean": 2.085
+      }
+    }
+  },
+  "countdown_benchmark": {
+    "n_eval_tasks": 24,
+    "sft_baseline": {
+      "solve_rate_mean": 0.20833333333333334,
+      "solve_rate_std": 0.09001028747788695,
+      "valid_syntax_mean": 0.9444444444444445,
+      "mean_len_mean": 8.722222222222221,
+      "mean_len_std": 0.25983731852596814,
+      "mean_nops_mean": 2.8333333333333335,
+      "mean_nops_std": 0.15590239111558088,
+      "policy_entropy_mean": 0.725892615917244,
+      "policy_entropy_std": 0.035264196793807705
+    },
+    "algorithms": {
+      "grpo": {
+        "final_solve_rate_mean": 0.34722,
+        "final_solve_rate_std": 0.01964,
+        "final_len_mean": 8.125,
+        "final_len_std": 0.1361,
+        "final_nops_mean": 2.1806,
+        "final_entropy_mean": 0.36032,
+        "mean_eff_group_ratio_mean": 0.4736
+      },
+      "drgrpo": {
+        "final_solve_rate_mean": 0.20833,
+        "final_solve_rate_std": 0.11785,
+        "final_len_mean": 8.2778,
+        "final_len_std": 0.3638,
+        "final_nops_mean": 2.3056,
+        "final_entropy_mean": 0.57426,
+        "mean_eff_group_ratio_mean": 0.4088
+      },
+      "dapo": {
+        "final_solve_rate_mean": 0.31944,
+        "final_solve_rate_std": 0.13749,
+        "final_len_mean": 7.5694,
+        "final_len_std": 0.4199,
+        "final_nops_mean": 1.5694,
+        "final_entropy_mean": 0.24652,
+        "mean_eff_group_ratio_mean": 0.9519
+      },
+      "gfpo": {
+        "final_solve_rate_mean": 0.375,
+        "final_solve_rate_std": 0.03402,
+        "final_len_mean": 6.0,
+        "final_len_std": 0.0,
+        "final_nops_mean": 0.0,
+        "final_entropy_mean": 0.27164,
+        "mean_eff_group_ratio_mean": 0.4954
+      }
+    }
+  },
+  "ttc_scaling": {
+    "budgets": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "n_tasks": 40,
+    "methods": {
+      "greedy": {
+        "solve_rate_mean": [
+          0.35,
+          0.35,
+          0.35,
+          0.35,
+          0.35,
+          0.35
+        ],
+        "solve_rate_std": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_gen_tokens": [
+          7.9,
+          7.9,
+          7.9,
+          7.9,
+          7.9,
+          7.9
+        ]
+      },
+      "majority_vote": {
+        "solve_rate_mean": [
+          0.35,
+          0.35833,
+          0.36667,
+          0.36667,
+          0.36667,
+          0.35833
+        ],
+        "solve_rate_std": [
+          0.0,
+          0.01179,
+          0.01179,
+          0.01179,
+          0.01179,
+          0.01179
+        ],
+        "mean_gen_tokens": [
+          7.9,
+          15.78,
+          31.44,
+          62.84,
+          125.08,
+          249.92
+        ]
+      },
+      "prm_beam": {
+        "solve_rate_mean": [
+          0.35,
+          0.4,
+          0.5,
+          0.675,
+          0.7,
+          0.85
+        ],
+        "solve_rate_std": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_gen_tokens": [
+          7.9,
+          54.9,
+          98.1,
+          249.6,
+          455.2,
+          1093.0
+        ]
+      },
+      "ucb_mcts": {
+        "solve_rate_mean": [
+          0.35,
+          0.35833,
+          0.41667,
+          0.41667,
+          0.49167,
+          0.5
+        ],
+        "solve_rate_std": [
+          0.0,
+          0.01179,
+          0.01179,
+          0.01179,
+          0.04249,
+          0.02041
+        ],
+        "mean_gen_tokens": [
+          7.9,
+          12.62,
+          19.97,
+          32.87,
+          51.91,
+          88.91
+        ]
+      },
+      "best_of_n": {
+        "solve_rate_mean": [
+          0.35,
+          0.36667,
+          0.39167,
+          0.425,
+          0.45,
+          0.48333
+        ],
+        "solve_rate_std": [
+          0.0,
+          0.01179,
+          0.01179,
+          0.02041,
+          0.0,
+          0.01179
+        ],
+        "mean_gen_tokens": [
+          7.9,
+          15.78,
+          31.44,
+          62.84,
+          125.08,
+          249.92
+        ]
+      }
+    }
+  },
+  "vm_traces": [
+    {
+      "task_id": "stack_ev_08",
+      "name": "2*x + y",
+      "difficulty": 2,
+      "split": "heldout_eval",
+      "reference_tokens": [
+        "PUSH_X",
+        "DUP",
+        "ADD",
+        "PUSH_Y",
+        "ADD",
+        "HALT"
+      ],
+      "demo_input": {
+        "x": 4.0,
+        "y": 3.0
+      },
+      "demo_expected": 11.0,
+      "strategies": {
+        "sft": {
+          "tokens": [
+            "PUSH_X",
+            "DUP",
+            "ADD",
+            "PUSH_X",
+            "ADD",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 9,
+          "effective_len": 5,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4759
+            },
+            {
+              "step": 1,
+              "opcode": "DUP",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4759
+            },
+            {
+              "step": 2,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                4.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.5259
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5419
+            },
+            {
+              "step": 4,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                8.0,
+                4.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.5484
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.5184
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.4884
+            },
+            {
+              "step": 7,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.4584
+            },
+            {
+              "step": 8,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.1108
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 11.0,
+              "actual": 12.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 1.0,
+              "actual": -6.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 2.0,
+              "actual": 9.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 12.0,
+              "actual": 15.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -8.0,
+              "actual": -9.0,
+              "passed": false
+            }
+          ]
+        },
+        "grpo": {
+          "tokens": [
+            "PUSH_X",
+            "DUP",
+            "ADD",
+            "PUSH_Y",
+            "ADD",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 9,
+          "effective_len": 5,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4759
+            },
+            {
+              "step": 1,
+              "opcode": "DUP",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4759
+            },
+            {
+              "step": 2,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                4.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.5259
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5338
+            },
+            {
+              "step": 4,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                8.0,
+                3.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 7,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 8,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 11.0,
+              "actual": 11.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 1.0,
+              "actual": 1.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 2.0,
+              "actual": 2.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 12.0,
+              "actual": 12.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -8.0,
+              "actual": -8.0,
+              "passed": true
+            }
+          ]
+        },
+        "drgrpo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "ADD",
+            "PUSH_X",
+            "ADD",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 9,
+          "effective_len": 5,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4759
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.4961
+            },
+            {
+              "step": 2,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.5529
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5529
+            },
+            {
+              "step": 4,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                7.0,
+                4.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 7,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 8,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 11.0,
+              "actual": 11.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 1.0,
+              "actual": 1.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 2.0,
+              "actual": 2.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 12.0,
+              "actual": 12.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -8.0,
+              "actual": -8.0,
+              "passed": true
+            }
+          ]
+        },
+        "dapo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "ADD",
+            "PUSH_X",
+            "ADD",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 9,
+          "effective_len": 5,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4759
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.4961
+            },
+            {
+              "step": 2,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.5529
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5529
+            },
+            {
+              "step": 4,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                7.0,
+                4.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 7,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 8,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 11.0,
+              "actual": 11.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 1.0,
+              "actual": 1.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 2.0,
+              "actual": 2.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 12.0,
+              "actual": 12.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -8.0,
+              "actual": -8.0,
+              "passed": true
+            }
+          ]
+        },
+        "gfpo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "ADD",
+            "PUSH_X",
+            "ADD",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 6,
+          "effective_len": 5,
+          "nop_count": 0,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4759
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.4961
+            },
+            {
+              "step": 2,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.5529
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5529
+            },
+            {
+              "step": 4,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                7.0,
+                4.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 5,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 1.0
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 11.0,
+              "actual": 11.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 1.0,
+              "actual": 1.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 2.0,
+              "actual": 2.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 12.0,
+              "actual": 12.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -8.0,
+              "actual": -8.0,
+              "passed": true
+            }
+          ]
+        },
+        "prm_beam": {
+          "tokens": [
+            "PUSH_X",
+            "DUP",
+            "ADD",
+            "PUSH_Y",
+            "ADD",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 6,
+          "effective_len": 5,
+          "nop_count": 0,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4759
+            },
+            {
+              "step": 1,
+              "opcode": "DUP",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4759
+            },
+            {
+              "step": 2,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                4.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.5259
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5338
+            },
+            {
+              "step": 4,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                8.0,
+                3.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 5,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                11.0
+              ],
+              "stack_after": [
+                11.0
+              ],
+              "valid": true,
+              "prm_score": 1.0
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 11.0,
+              "actual": 11.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 1.0,
+              "actual": 1.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 2.0,
+              "actual": 2.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 12.0,
+              "actual": 12.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -8.0,
+              "actual": -8.0,
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "stack_ev_00",
+      "name": "x + y",
+      "difficulty": 1,
+      "split": "heldout_eval",
+      "reference_tokens": [
+        "PUSH_X",
+        "PUSH_Y",
+        "ADD",
+        "HALT"
+      ],
+      "demo_input": {
+        "x": 4.0,
+        "y": 3.0
+      },
+      "demo_expected": 7.0,
+      "strategies": {
+        "sft": {
+          "tokens": [
+            "PUSH_X",
+            "DUP",
+            "ADD",
+            "PUSH_X",
+            "ADD",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 9,
+          "effective_len": 5,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5147
+            },
+            {
+              "step": 1,
+              "opcode": "DUP",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5147
+            },
+            {
+              "step": 2,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                4.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.5409
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5566
+            },
+            {
+              "step": 4,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                8.0,
+                4.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.5048
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.4748
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.4448
+            },
+            {
+              "step": 7,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.4148
+            },
+            {
+              "step": 8,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.0995
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 7.0,
+              "actual": 12.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 3.0,
+              "actual": -6.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -1.0,
+              "actual": 9.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 7.0,
+              "actual": 15.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -5.0,
+              "actual": -9.0,
+              "passed": false
+            }
+          ]
+        },
+        "grpo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "ADD",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 7,
+          "effective_len": 3,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5147
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5679
+            },
+            {
+              "step": 2,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 6,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 7.0,
+              "actual": 7.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 3.0,
+              "actual": 3.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -1.0,
+              "actual": -1.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 7.0,
+              "actual": 7.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -5.0,
+              "actual": -5.0,
+              "passed": true
+            }
+          ]
+        },
+        "drgrpo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "ADD",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 7,
+          "effective_len": 3,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5147
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5679
+            },
+            {
+              "step": 2,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 6,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 7.0,
+              "actual": 7.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 3.0,
+              "actual": 3.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -1.0,
+              "actual": -1.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 7.0,
+              "actual": 7.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -5.0,
+              "actual": -5.0,
+              "passed": true
+            }
+          ]
+        },
+        "dapo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "ADD",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 7,
+          "effective_len": 3,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5147
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5679
+            },
+            {
+              "step": 2,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 6,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 7.0,
+              "actual": 7.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 3.0,
+              "actual": 3.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -1.0,
+              "actual": -1.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 7.0,
+              "actual": 7.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -5.0,
+              "actual": -5.0,
+              "passed": true
+            }
+          ]
+        },
+        "gfpo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "ADD",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 4,
+          "effective_len": 3,
+          "nop_count": 0,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5147
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5679
+            },
+            {
+              "step": 2,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 1.0
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 7.0,
+              "actual": 7.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 3.0,
+              "actual": 3.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -1.0,
+              "actual": -1.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 7.0,
+              "actual": 7.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -5.0,
+              "actual": -5.0,
+              "passed": true
+            }
+          ]
+        },
+        "prm_beam": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "ADD",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 6,
+          "effective_len": 3,
+          "nop_count": 2,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5147
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5679
+            },
+            {
+              "step": 2,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 5,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                7.0
+              ],
+              "stack_after": [
+                7.0
+              ],
+              "valid": true,
+              "prm_score": 0.97
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 7.0,
+              "actual": 7.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 3.0,
+              "actual": 3.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -1.0,
+              "actual": -1.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 7.0,
+              "actual": 7.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -5.0,
+              "actual": -5.0,
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "stack_ev_03",
+      "name": "x * y",
+      "difficulty": 1,
+      "split": "heldout_eval",
+      "reference_tokens": [
+        "PUSH_X",
+        "PUSH_Y",
+        "MUL",
+        "HALT"
+      ],
+      "demo_input": {
+        "x": 4.0,
+        "y": 3.0
+      },
+      "demo_expected": 12.0,
+      "strategies": {
+        "sft": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "PUSH_X",
+            "SUB",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 8,
+          "effective_len": 5,
+          "nop_count": 2,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.557
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5878
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.7
+            },
+            {
+              "step": 4,
+              "opcode": "SUB",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0,
+                4.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.535
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.505
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.475
+            },
+            {
+              "step": 7,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.1073
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 12.0,
+              "actual": 8.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -10.0,
+              "actual": -8.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -12.0,
+              "actual": -15.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 10.0,
+              "actual": 5.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 6.0,
+              "actual": 9.0,
+              "passed": false
+            }
+          ]
+        },
+        "grpo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 7,
+          "effective_len": 3,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.557
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5878
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 6,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 12.0,
+              "actual": 12.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -10.0,
+              "actual": -10.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -12.0,
+              "actual": -12.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 10.0,
+              "actual": 10.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 6.0,
+              "actual": 6.0,
+              "passed": true
+            }
+          ]
+        },
+        "drgrpo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "NOP",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 8,
+          "effective_len": 3,
+          "nop_count": 4,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.557
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5878
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.77
+            },
+            {
+              "step": 7,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.94
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 12.0,
+              "actual": 12.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -10.0,
+              "actual": -10.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -12.0,
+              "actual": -12.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 10.0,
+              "actual": 10.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 6.0,
+              "actual": 6.0,
+              "passed": true
+            }
+          ]
+        },
+        "dapo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 7,
+          "effective_len": 3,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.557
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5878
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 6,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 12.0,
+              "actual": 12.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -10.0,
+              "actual": -10.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -12.0,
+              "actual": -12.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 10.0,
+              "actual": 10.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 6.0,
+              "actual": 6.0,
+              "passed": true
+            }
+          ]
+        },
+        "gfpo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 4,
+          "effective_len": 3,
+          "nop_count": 0,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.557
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5878
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 1.0
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 12.0,
+              "actual": 12.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -10.0,
+              "actual": -10.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -12.0,
+              "actual": -12.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 10.0,
+              "actual": 10.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 6.0,
+              "actual": 6.0,
+              "passed": true
+            }
+          ]
+        },
+        "prm_beam": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 6,
+          "effective_len": 3,
+          "nop_count": 2,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.557
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5878
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 5,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.97
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 12.0,
+              "actual": 12.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -10.0,
+              "actual": -10.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -12.0,
+              "actual": -12.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 10.0,
+              "actual": 10.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 6.0,
+              "actual": 6.0,
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "stack_ev_07",
+      "name": "y^2",
+      "difficulty": 1,
+      "split": "heldout_eval",
+      "reference_tokens": [
+        "PUSH_Y",
+        "DUP",
+        "MUL",
+        "HALT"
+      ],
+      "demo_input": {
+        "x": 4.0,
+        "y": 3.0
+      },
+      "demo_expected": 9.0,
+      "strategies": {
+        "sft": {
+          "tokens": [
+            "PUSH_Y",
+            "DUP",
+            "MUL",
+            "PUSH_X",
+            "ADD",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 9,
+          "effective_len": 5,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5496
+            },
+            {
+              "step": 1,
+              "opcode": "DUP",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                3.0
+              ],
+              "stack_after": [
+                3.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5496
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                3.0,
+                3.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.7
+            },
+            {
+              "step": 4,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                9.0,
+                4.0
+              ],
+              "stack_after": [
+                13.0
+              ],
+              "valid": true,
+              "prm_score": 0.5403
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                13.0
+              ],
+              "stack_after": [
+                13.0
+              ],
+              "valid": true,
+              "prm_score": 0.5103
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                13.0
+              ],
+              "stack_after": [
+                13.0
+              ],
+              "valid": true,
+              "prm_score": 0.4803
+            },
+            {
+              "step": 7,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                13.0
+              ],
+              "stack_after": [
+                13.0
+              ],
+              "valid": true,
+              "prm_score": 0.4503
+            },
+            {
+              "step": 8,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                13.0
+              ],
+              "stack_after": [
+                13.0
+              ],
+              "valid": true,
+              "prm_score": 0.1087
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 9.0,
+              "actual": 13.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 25.0,
+              "actual": 23.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 16.0,
+              "actual": 19.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 4.0,
+              "actual": 9.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 4.0,
+              "actual": 1.0,
+              "passed": false
+            }
+          ]
+        },
+        "grpo": {
+          "tokens": [
+            "PUSH_Y",
+            "PUSH_Y",
+            "MUL",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 7,
+          "effective_len": 3,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5496
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                3.0
+              ],
+              "stack_after": [
+                3.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5496
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                3.0,
+                3.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 6,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 9.0,
+              "actual": 9.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 25.0,
+              "actual": 25.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 16.0,
+              "actual": 16.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 4.0,
+              "actual": 4.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 4.0,
+              "actual": 4.0,
+              "passed": true
+            }
+          ]
+        },
+        "drgrpo": {
+          "tokens": [
+            "PUSH_Y",
+            "DUP",
+            "MUL",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 7,
+          "effective_len": 3,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5496
+            },
+            {
+              "step": 1,
+              "opcode": "DUP",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                3.0
+              ],
+              "stack_after": [
+                3.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5496
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                3.0,
+                3.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 6,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 9.0,
+              "actual": 9.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 25.0,
+              "actual": 25.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 16.0,
+              "actual": 16.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 4.0,
+              "actual": 4.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 4.0,
+              "actual": 4.0,
+              "passed": true
+            }
+          ]
+        },
+        "dapo": {
+          "tokens": [
+            "PUSH_Y",
+            "PUSH_Y",
+            "MUL",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 7,
+          "effective_len": 3,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5496
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                3.0
+              ],
+              "stack_after": [
+                3.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5496
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                3.0,
+                3.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 6,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 9.0,
+              "actual": 9.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 25.0,
+              "actual": 25.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 16.0,
+              "actual": 16.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 4.0,
+              "actual": 4.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 4.0,
+              "actual": 4.0,
+              "passed": true
+            }
+          ]
+        },
+        "gfpo": {
+          "tokens": [
+            "PUSH_Y",
+            "PUSH_Y",
+            "MUL",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 4,
+          "effective_len": 3,
+          "nop_count": 0,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5496
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                3.0
+              ],
+              "stack_after": [
+                3.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5496
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                3.0,
+                3.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 1.0
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 9.0,
+              "actual": 9.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 25.0,
+              "actual": 25.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 16.0,
+              "actual": 16.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 4.0,
+              "actual": 4.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 4.0,
+              "actual": 4.0,
+              "passed": true
+            }
+          ]
+        },
+        "prm_beam": {
+          "tokens": [
+            "PUSH_Y",
+            "PUSH_Y",
+            "MUL",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 6,
+          "effective_len": 3,
+          "nop_count": 2,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5496
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                3.0
+              ],
+              "stack_after": [
+                3.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5496
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                3.0,
+                3.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 5,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.97
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 9.0,
+              "actual": 9.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": 25.0,
+              "actual": 25.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 16.0,
+              "actual": 16.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 4.0,
+              "actual": 4.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 4.0,
+              "actual": 4.0,
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "stack_hard_25",
+      "name": "x*y - y",
+      "difficulty": 3,
+      "split": "tier3_deep",
+      "reference_tokens": [
+        "PUSH_X",
+        "PUSH_Y",
+        "MUL",
+        "PUSH_Y",
+        "SUB",
+        "HALT"
+      ],
+      "demo_input": {
+        "x": 4.0,
+        "y": 3.0
+      },
+      "demo_expected": 9.0,
+      "strategies": {
+        "sft": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "PUSH_X",
+            "SUB",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 9,
+          "effective_len": 5,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.519
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5688
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.4717
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5344
+            },
+            {
+              "step": 4,
+              "opcode": "SUB",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0,
+                4.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.5047
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.4747
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.4447
+            },
+            {
+              "step": 7,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.4147
+            },
+            {
+              "step": 8,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.0995
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 9.0,
+              "actual": 8.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -15.0,
+              "actual": -8.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -8.0,
+              "actual": -15.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 8.0,
+              "actual": 5.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 8.0,
+              "actual": 9.0,
+              "passed": false
+            }
+          ]
+        },
+        "grpo": {
+          "tokens": [
+            "PUSH_X",
+            "DUP",
+            "MUL",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 7,
+          "effective_len": 3,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.519
+            },
+            {
+              "step": 1,
+              "opcode": "DUP",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.519
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                4.0
+              ],
+              "stack_after": [
+                16.0
+              ],
+              "valid": true,
+              "prm_score": 0.4347
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                16.0
+              ],
+              "stack_after": [
+                16.0
+              ],
+              "valid": true,
+              "prm_score": 0.4047
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                16.0
+              ],
+              "stack_after": [
+                16.0
+              ],
+              "valid": true,
+              "prm_score": 0.3747
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                16.0
+              ],
+              "stack_after": [
+                16.0
+              ],
+              "valid": true,
+              "prm_score": 0.3447
+            },
+            {
+              "step": 6,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                16.0
+              ],
+              "stack_after": [
+                16.0
+              ],
+              "valid": true,
+              "prm_score": 0.0814
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 9.0,
+              "actual": 16.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -15.0,
+              "actual": 4.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -8.0,
+              "actual": 9.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 8.0,
+              "actual": 25.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 8.0,
+              "actual": 9.0,
+              "passed": false
+            }
+          ]
+        },
+        "drgrpo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "NOP",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 8,
+          "effective_len": 3,
+          "nop_count": 4,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.519
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5688
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.4717
+            },
+            {
+              "step": 3,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.4417
+            },
+            {
+              "step": 4,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.4117
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.3817
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.3517
+            },
+            {
+              "step": 7,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.091
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 9.0,
+              "actual": 12.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -15.0,
+              "actual": -10.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -8.0,
+              "actual": -12.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 8.0,
+              "actual": 10.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 8.0,
+              "actual": 6.0,
+              "passed": false
+            }
+          ]
+        },
+        "dapo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "SUB",
+            "PUSH_X",
+            "SUB",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 8,
+          "effective_len": 5,
+          "nop_count": 2,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.519
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5688
+            },
+            {
+              "step": 2,
+              "opcode": "SUB",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                1.0
+              ],
+              "valid": true,
+              "prm_score": 0.5164
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                1.0
+              ],
+              "stack_after": [
+                1.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5779
+            },
+            {
+              "step": 4,
+              "opcode": "SUB",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                1.0,
+                4.0
+              ],
+              "stack_after": [
+                -3.0
+              ],
+              "valid": true,
+              "prm_score": 0.4075
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                -3.0
+              ],
+              "stack_after": [
+                -3.0
+              ],
+              "valid": true,
+              "prm_score": 0.3775
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                -3.0
+              ],
+              "stack_after": [
+                -3.0
+              ],
+              "valid": true,
+              "prm_score": 0.3475
+            },
+            {
+              "step": 7,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                -3.0
+              ],
+              "stack_after": [
+                -3.0
+              ],
+              "valid": true,
+              "prm_score": 0.0744
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 9.0,
+              "actual": -3.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -15.0,
+              "actual": -5.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -8.0,
+              "actual": 4.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 8.0,
+              "actual": -2.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 8.0,
+              "actual": 2.0,
+              "passed": false
+            }
+          ]
+        },
+        "gfpo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "PUSH_X",
+            "SUB",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 6,
+          "effective_len": 5,
+          "nop_count": 0,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.519
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5688
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.4717
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5344
+            },
+            {
+              "step": 4,
+              "opcode": "SUB",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0,
+                4.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.5047
+            },
+            {
+              "step": 5,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.0995
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 9.0,
+              "actual": 8.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -15.0,
+              "actual": -8.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -8.0,
+              "actual": -15.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 8.0,
+              "actual": 5.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 8.0,
+              "actual": 9.0,
+              "passed": false
+            }
+          ]
+        },
+        "prm_beam": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "PUSH_Y",
+            "SUB",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 9,
+          "effective_len": 5,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.519
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5688
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.4717
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5463
+            },
+            {
+              "step": 4,
+              "opcode": "SUB",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0,
+                3.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 7,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 8,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                9.0
+              ],
+              "stack_after": [
+                9.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 9.0,
+              "actual": 9.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -15.0,
+              "actual": -15.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": -8.0,
+              "actual": -8.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 8.0,
+              "actual": 8.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": 8.0,
+              "actual": 8.0,
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "stack_hard_32",
+      "name": "y^2 * x",
+      "difficulty": 3,
+      "split": "tier3_deep",
+      "reference_tokens": [
+        "PUSH_Y",
+        "DUP",
+        "MUL",
+        "PUSH_X",
+        "MUL",
+        "HALT"
+      ],
+      "demo_input": {
+        "x": 4.0,
+        "y": 3.0
+      },
+      "demo_expected": 36.0,
+      "strategies": {
+        "sft": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "PUSH_X",
+            "SUB",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 9,
+          "effective_len": 5,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4969
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5117
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.5435
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5435
+            },
+            {
+              "step": 4,
+              "opcode": "SUB",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0,
+                4.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.4683
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.4383
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.4083
+            },
+            {
+              "step": 7,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.3783
+            },
+            {
+              "step": 8,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.0901
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 36.0,
+              "actual": 8.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -50.0,
+              "actual": -8.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 48.0,
+              "actual": -15.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 20.0,
+              "actual": 5.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -12.0,
+              "actual": 9.0,
+              "passed": false
+            }
+          ]
+        },
+        "grpo": {
+          "tokens": [
+            "PUSH_X",
+            "DUP",
+            "MUL",
+            "PUSH_Y",
+            "SUB",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 9,
+          "effective_len": 5,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4969
+            },
+            {
+              "step": 1,
+              "opcode": "DUP",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4969
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                4.0
+              ],
+              "stack_after": [
+                16.0
+              ],
+              "valid": true,
+              "prm_score": 0.4765
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                16.0
+              ],
+              "stack_after": [
+                16.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5215
+            },
+            {
+              "step": 4,
+              "opcode": "SUB",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                16.0,
+                3.0
+              ],
+              "stack_after": [
+                13.0
+              ],
+              "valid": true,
+              "prm_score": 0.4718
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                13.0
+              ],
+              "stack_after": [
+                13.0
+              ],
+              "valid": true,
+              "prm_score": 0.4418
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                13.0
+              ],
+              "stack_after": [
+                13.0
+              ],
+              "valid": true,
+              "prm_score": 0.4118
+            },
+            {
+              "step": 7,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                13.0
+              ],
+              "stack_after": [
+                13.0
+              ],
+              "valid": true,
+              "prm_score": 0.3818
+            },
+            {
+              "step": 8,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                13.0
+              ],
+              "stack_after": [
+                13.0
+              ],
+              "valid": true,
+              "prm_score": 0.091
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 36.0,
+              "actual": 13.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -50.0,
+              "actual": -1.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 48.0,
+              "actual": 13.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 20.0,
+              "actual": 23.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -12.0,
+              "actual": 11.0,
+              "passed": false
+            }
+          ]
+        },
+        "drgrpo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "PUSH_X",
+            "SUB",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 9,
+          "effective_len": 5,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4969
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5117
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.5435
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5435
+            },
+            {
+              "step": 4,
+              "opcode": "SUB",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0,
+                4.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.4683
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.4383
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.4083
+            },
+            {
+              "step": 7,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.3783
+            },
+            {
+              "step": 8,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                8.0
+              ],
+              "stack_after": [
+                8.0
+              ],
+              "valid": true,
+              "prm_score": 0.0901
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 36.0,
+              "actual": 8.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -50.0,
+              "actual": -8.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 48.0,
+              "actual": -15.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 20.0,
+              "actual": 5.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -12.0,
+              "actual": 9.0,
+              "passed": false
+            }
+          ]
+        },
+        "dapo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "PUSH_X",
+            "ADD",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 8,
+          "effective_len": 5,
+          "nop_count": 2,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4969
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5117
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.5435
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5435
+            },
+            {
+              "step": 4,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0,
+                4.0
+              ],
+              "stack_after": [
+                16.0
+              ],
+              "valid": true,
+              "prm_score": 0.5437
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                16.0
+              ],
+              "stack_after": [
+                16.0
+              ],
+              "valid": true,
+              "prm_score": 0.5137
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                16.0
+              ],
+              "stack_after": [
+                16.0
+              ],
+              "valid": true,
+              "prm_score": 0.4837
+            },
+            {
+              "step": 7,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                16.0
+              ],
+              "stack_after": [
+                16.0
+              ],
+              "valid": true,
+              "prm_score": 0.1096
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 36.0,
+              "actual": 16.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -50.0,
+              "actual": -12.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 48.0,
+              "actual": -9.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 20.0,
+              "actual": 15.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -12.0,
+              "actual": 3.0,
+              "passed": false
+            }
+          ]
+        },
+        "gfpo": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "PUSH_X",
+            "ADD",
+            "HALT"
+          ],
+          "solved": false,
+          "valid_syntax": true,
+          "total_len": 6,
+          "effective_len": 5,
+          "nop_count": 0,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4969
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5117
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.5435
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0,
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.5435
+            },
+            {
+              "step": 4,
+              "opcode": "ADD",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0,
+                4.0
+              ],
+              "stack_after": [
+                16.0
+              ],
+              "valid": true,
+              "prm_score": 0.5437
+            },
+            {
+              "step": 5,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                16.0
+              ],
+              "stack_after": [
+                16.0
+              ],
+              "valid": true,
+              "prm_score": 0.1096
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 36.0,
+              "actual": 16.0,
+              "passed": false
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -50.0,
+              "actual": -12.0,
+              "passed": false
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 48.0,
+              "actual": -9.0,
+              "passed": false
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 20.0,
+              "actual": 15.0,
+              "passed": false
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -12.0,
+              "actual": 3.0,
+              "passed": false
+            }
+          ]
+        },
+        "prm_beam": {
+          "tokens": [
+            "PUSH_X",
+            "PUSH_Y",
+            "MUL",
+            "PUSH_Y",
+            "MUL",
+            "NOP",
+            "NOP",
+            "NOP",
+            "HALT"
+          ],
+          "solved": true,
+          "valid_syntax": true,
+          "total_len": 9,
+          "effective_len": 5,
+          "nop_count": 3,
+          "steps": [
+            {
+              "step": 0,
+              "opcode": "PUSH_X",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [],
+              "stack_after": [
+                4.0
+              ],
+              "valid": true,
+              "prm_score": 0.4969
+            },
+            {
+              "step": 1,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0
+              ],
+              "stack_after": [
+                4.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.5117
+            },
+            {
+              "step": 2,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                4.0,
+                3.0
+              ],
+              "stack_after": [
+                12.0
+              ],
+              "valid": true,
+              "prm_score": 0.5435
+            },
+            {
+              "step": 3,
+              "opcode": "PUSH_Y",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0
+              ],
+              "stack_after": [
+                12.0,
+                3.0
+              ],
+              "valid": true,
+              "prm_score": 0.546
+            },
+            {
+              "step": 4,
+              "opcode": "MUL",
+              "is_nop": false,
+              "is_halt": false,
+              "stack_before": [
+                12.0,
+                3.0
+              ],
+              "stack_after": [
+                36.0
+              ],
+              "valid": true,
+              "prm_score": 0.85
+            },
+            {
+              "step": 5,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                36.0
+              ],
+              "stack_after": [
+                36.0
+              ],
+              "valid": true,
+              "prm_score": 0.83
+            },
+            {
+              "step": 6,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                36.0
+              ],
+              "stack_after": [
+                36.0
+              ],
+              "valid": true,
+              "prm_score": 0.81
+            },
+            {
+              "step": 7,
+              "opcode": "NOP",
+              "is_nop": true,
+              "is_halt": false,
+              "stack_before": [
+                36.0
+              ],
+              "stack_after": [
+                36.0
+              ],
+              "valid": true,
+              "prm_score": 0.79
+            },
+            {
+              "step": 8,
+              "opcode": "HALT",
+              "is_nop": false,
+              "is_halt": true,
+              "stack_before": [
+                36.0
+              ],
+              "stack_after": [
+                36.0
+              ],
+              "valid": true,
+              "prm_score": 0.955
+            }
+          ],
+          "test_cases": [
+            {
+              "x": 4.0,
+              "y": 3.0,
+              "expected": 36.0,
+              "actual": 36.0,
+              "passed": true
+            },
+            {
+              "x": -2.0,
+              "y": 5.0,
+              "expected": -50.0,
+              "actual": -50.0,
+              "passed": true
+            },
+            {
+              "x": 3.0,
+              "y": -4.0,
+              "expected": 48.0,
+              "actual": 48.0,
+              "passed": true
+            },
+            {
+              "x": 5.0,
+              "y": 2.0,
+              "expected": 20.0,
+              "actual": 20.0,
+              "passed": true
+            },
+            {
+              "x": -3.0,
+              "y": -2.0,
+              "expected": -12.0,
+              "actual": -12.0,
+              "passed": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -12,11 +12,14 @@ from pathlib import Path
 import numpy as np
 
 from rlvr.algorithms import (
+    DAPOTrainer,
+    DrGRPOTrainer,
     GFPOTrainer,
     GRPOTrainer,
     PPOTrainer,
     REINFORCETrainer,
     TrainConfig,
+    compute_drgrpo_advantages,
     compute_gfpo_advantages,
     compute_grpo_advantages,
     evaluate_policy,
@@ -475,10 +478,13 @@ class TestEndToEndTrainingAndTTC(unittest.TestCase):
                 "fig1_rlvr_training_curves.png",
                 "fig2_gfpo_length_pareto.png",
                 "fig3_ttc_scaling.png",
+                "fig4_dapo_drgrpo_entropy.png",
             ):
                 fp = Path(tmp) / "figures" / fig_name
                 self.assertTrue(fp.exists(), f"Missing figure {fig_name}")
                 self.assertGreater(fp.stat().st_size, 10_000)
+            lab_json = Path(tmp) / "data" / "rlvr_lab_data.json"
+            self.assertTrue(lab_json.exists(), "Missing data/rlvr_lab_data.json")
 
 
 class TestAdversarialHardeningAndAllEnvs(unittest.TestCase):
@@ -671,6 +677,264 @@ class TestAdversarialHardeningAndAllEnvs(unittest.TestCase):
         self.assertGreater(gfpo_out["final_eval"]["solve_rate"], before["solve_rate"])
         self.assertLess(gfpo_out["final_eval"]["mean_nops"], grpo_out["final_eval"]["mean_nops"] - 1.5)
         self.assertLess(gfpo_out["final_eval"]["mean_len"], grpo_out["final_eval"]["mean_len"] - 1.5)
+
+
+class TestV2FrontierAlgorithmsAndBrowserLab(unittest.TestCase):
+    """v2.0 tests for Dr. GRPO, DAPO, entropy telemetry, lab JSON schema, and UI DOM IDs."""
+
+    def test_drgrpo_unnormalized_advantage_invariants(self) -> None:
+        rewards = np.array(
+            [
+                [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],  # low variance (1/8)
+                [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0],  # max variance (4/8)
+                [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],  # uniform all-1
+                [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],  # uniform all-0
+            ],
+            dtype=np.float64,
+        )
+        adv_dr = compute_drgrpo_advantages(rewards)
+        adv_grpo = compute_grpo_advantages(rewards)
+        # Exact centered r_i - mu_G
+        np.testing.assert_allclose(adv_dr[0], rewards[0] - 0.125, atol=1e-12)
+        np.testing.assert_allclose(adv_dr[1], rewards[1] - 0.5, atol=1e-12)
+        np.testing.assert_array_equal(adv_dr[2], np.zeros(8))
+        np.testing.assert_array_equal(adv_dr[3], np.zeros(8))
+        # Zero mean per group
+        np.testing.assert_allclose(np.mean(adv_dr, axis=-1), 0.0, atol=1e-12)
+        # Unlike GRPO (which divides by small std=0.33 and inflates |A| > 2.6), Dr. GRPO keeps |A| < 1
+        self.assertLess(float(np.max(np.abs(adv_dr[0]))), 1.0)
+        self.assertGreater(float(np.max(np.abs(adv_grpo[0]))), 2.5)
+
+    def test_drgrpo_fixed_constant_denominator_removes_length_bias(self) -> None:
+        policy = AutoregressivePolicy(feature_dim=6, vocab_size=5, hidden_dim=8, embed_dim=4, seed=21)
+        rng = np.random.default_rng(21)
+        feats = rng.normal(size=(2, 6))
+        actions = rng.integers(0, 5, size=(2, 6), dtype=np.int64)
+        cur_lp, _, _ = policy.log_probs(feats, actions)
+        adv = np.zeros((2, 6), dtype=np.float64)
+        adv[0, :] = 1.0  # only trajectory 0 has non-zero advantage
+
+        # Varying trajectory 1's active length should NOT alter trajectory 0's PG gradient under fixed_const!
+        mask_short = np.array([[1, 1, 1, 0, 0, 0], [1, 0, 0, 0, 0, 0]], dtype=np.float64)
+        mask_long = np.array([[1, 1, 1, 0, 0, 0], [1, 1, 1, 1, 1, 1]], dtype=np.float64)
+
+        loss_fc_s, grad_fc_s, _ = ppo_clipped_surrogate_loss_and_dlogits(
+            policy, feats, actions, mask_short, cur_lp, cur_lp, adv,
+            kl_beta=0.0, entropy_coef=0.0, norm_mode="fixed_const",
+        )
+        loss_fc_l, grad_fc_l, _ = ppo_clipped_surrogate_loss_and_dlogits(
+            policy, feats, actions, mask_long, cur_lp, cur_lp, adv,
+            kl_beta=0.0, entropy_coef=0.0, norm_mode="fixed_const",
+        )
+        self.assertAlmostEqual(loss_fc_s, loss_fc_l, places=12)
+        for k in grad_fc_s:
+            np.testing.assert_allclose(grad_fc_s[k], grad_fc_l[k], atol=1e-12)
+
+        # In contrast, token_mean normalizer DOES change loss when another sequence's length changes
+        loss_tm_s, _, _ = ppo_clipped_surrogate_loss_and_dlogits(
+            policy, feats, actions, mask_short, cur_lp, cur_lp, adv,
+            kl_beta=0.0, entropy_coef=0.0, norm_mode="token_mean",
+        )
+        loss_tm_l, _, _ = ppo_clipped_surrogate_loss_and_dlogits(
+            policy, feats, actions, mask_long, cur_lp, cur_lp, adv,
+            kl_beta=0.0, entropy_coef=0.0, norm_mode="token_mean",
+        )
+        self.assertNotAlmostEqual(loss_tm_s, loss_tm_l, places=3)
+
+    def test_dapo_asymmetric_clip_higher_bounds(self) -> None:
+        policy = AutoregressivePolicy(feature_dim=6, vocab_size=5, hidden_dim=8, embed_dim=4, seed=31)
+        rng = np.random.default_rng(31)
+        feats = rng.normal(size=(2, 6))
+        actions = rng.integers(0, 5, size=(2, 4), dtype=np.int64)
+        mask = np.ones((2, 4), dtype=np.float64)
+        cur_lp, _, _ = policy.log_probs(feats, actions)
+
+        # Case 1: A > 0, rho = 1.24 in (1.20, 1.28) -> UNCLIPPED under DAPO (0.20/0.28), CLIPPED under symmetric 0.20!
+        old_lp_124 = cur_lp - np.log(1.24)
+        pos_adv = np.ones((2, 4), dtype=np.float64)
+        _, grads_dapo, stats_dapo = ppo_clipped_surrogate_loss_and_dlogits(
+            policy, feats, actions, mask, old_lp_124, cur_lp, pos_adv,
+            clip_eps_low=0.20, clip_eps_high=0.28, kl_beta=0.0, entropy_coef=0.0,
+        )
+        _, grads_sym, stats_sym = ppo_clipped_surrogate_loss_and_dlogits(
+            policy, feats, actions, mask, old_lp_124, cur_lp, pos_adv,
+            clip_eps=0.20, kl_beta=0.0, entropy_coef=0.0,
+        )
+        self.assertEqual(stats_dapo["clip_frac"], 0.0)
+        self.assertGreater(float(np.linalg.norm(grads_dapo["W_out"])), 1e-6)
+        self.assertEqual(stats_sym["clip_frac"], 1.0)
+        np.testing.assert_allclose(grads_sym["W_out"], 0.0, atol=1e-12)
+
+        # Case 2: A > 0, rho = 1.32 > 1.28 -> CLIPPED under DAPO
+        old_lp_132 = cur_lp - np.log(1.32)
+        _, grads_hi, stats_hi = ppo_clipped_surrogate_loss_and_dlogits(
+            policy, feats, actions, mask, old_lp_132, cur_lp, pos_adv,
+            clip_eps_low=0.20, clip_eps_high=0.28, kl_beta=0.0, entropy_coef=0.0,
+        )
+        self.assertEqual(stats_hi["clip_frac"], 1.0)
+        np.testing.assert_allclose(grads_hi["W_out"], 0.0, atol=1e-12)
+
+        # Case 3: A < 0, rho = 0.75 < 0.80 -> CLIPPED under DAPO lower bound 0.20
+        old_lp_075 = cur_lp - np.log(0.75)
+        neg_adv = -np.ones((2, 4), dtype=np.float64)
+        _, grads_lo, stats_lo = ppo_clipped_surrogate_loss_and_dlogits(
+            policy, feats, actions, mask, old_lp_075, cur_lp, neg_adv,
+            clip_eps_low=0.20, clip_eps_high=0.28, kl_beta=0.0, entropy_coef=0.0,
+        )
+        self.assertEqual(stats_lo["clip_frac"], 1.0)
+        np.testing.assert_allclose(grads_lo["W_out"], 0.0, atol=1e-12)
+
+    def test_dapo_dynamic_sampling_filters_zero_variance_groups(self) -> None:
+        env = StackProgramEnv()
+        pol = AutoregressivePolicy(env.feature_dim, env.vocab_size, hidden_dim=32, embed_dim=12, seed=42)
+        run_sft_warmstart(env, pol, steps=55, batch_size=24, lr=7e-3, seed=42)
+        cfg = TrainConfig(
+            steps=12,
+            prompts_per_step=8,
+            group_size=8,
+            temperature=1.25,
+            dapo_max_oversample_rounds=8,
+            seed=42,
+        )
+
+        grpo_out = GRPOTrainer(env, pol, config=cfg).train()
+        dapo_out = DAPOTrainer(env, pol, config=cfg).train()
+
+        self.assertGreater(dapo_out["mean_eff_group_ratio"], grpo_out["mean_eff_group_ratio"] + 0.15)
+        self.assertGreaterEqual(dapo_out["mean_eff_group_ratio"], 0.85)
+        self.assertEqual(dapo_out["critic_params"], 0)
+
+    def test_policy_entropy_telemetry_non_negative_and_bounded(self) -> None:
+        env = StackProgramEnv()
+        pol = AutoregressivePolicy(env.feature_dim, env.vocab_size, hidden_dim=20, embed_dim=8, seed=3)
+        cfg = TrainConfig(steps=4, prompts_per_step=4, group_size=4, eval_interval=2, seed=3)
+        max_ent = float(np.log(env.vocab_size)) + 1e-6
+
+        for cls in (REINFORCETrainer, PPOTrainer, GRPOTrainer, DrGRPOTrainer, DAPOTrainer, GFPOTrainer):
+            out = cls(env, pol, config=cfg).train()
+            self.assertEqual(len(out["train_entropy"]), 4)
+            self.assertEqual(len(out["eval_entropy"]), len(out["eval_steps"]))
+            for h in out["train_entropy"] + out["eval_entropy"]:
+                self.assertTrue(np.isfinite(h))
+                self.assertGreaterEqual(h, 0.0)
+                self.assertLessEqual(h, max_ent)
+
+    def test_drgrpo_and_dapo_end_to_end_lift_on_stack_env(self) -> None:
+        env = StackProgramEnv()
+        pol = AutoregressivePolicy(env.feature_dim, env.vocab_size, hidden_dim=40, embed_dim=14, seed=42)
+        run_sft_warmstart(
+            env, pol, steps=65, batch_size=24, lr=7e-3, n_verbose_nops=3, verbose_prob=0.9, subset_fraction=0.55, seed=42
+        )
+        before = evaluate_policy(env, pol)["solve_rate"]
+        cfg = TrainConfig(
+            steps=70, prompts_per_step=8, group_size=8, ppo_epochs=2, lr=6e-3, kl_beta=0.015, temperature=1.25, seed=42
+        )
+        dr_out = DrGRPOTrainer(env, pol, config=cfg).train()
+        da_out = DAPOTrainer(env, pol, config=cfg).train()
+
+        self.assertEqual(dr_out["critic_params"], 0)
+        self.assertEqual(da_out["critic_params"], 0)
+        self.assertGreater(dr_out["final_eval"]["solve_rate"], before + 0.10)
+        self.assertGreater(da_out["final_eval"]["solve_rate"], before + 0.15)
+
+    def test_drgrpo_and_dapo_deterministic_seeding(self) -> None:
+        env = StackProgramEnv()
+        pol_a = AutoregressivePolicy(env.feature_dim, env.vocab_size, hidden_dim=20, embed_dim=8, seed=17)
+        pol_b = AutoregressivePolicy(env.feature_dim, env.vocab_size, hidden_dim=20, embed_dim=8, seed=17)
+        cfg = TrainConfig(steps=4, prompts_per_step=4, group_size=4, eval_interval=4, seed=19)
+        for cls in (DrGRPOTrainer, DAPOTrainer):
+            oa = cls(env, pol_a, config=cfg).train()
+            ob = cls(env, pol_b, config=cfg).train()
+            self.assertEqual(oa["train_reward"], ob["train_reward"])
+            self.assertEqual(oa["train_entropy"], ob["train_entropy"])
+            self.assertEqual(oa["final_eval"]["solve_rate"], ob["final_eval"]["solve_rate"])
+
+    def test_cli_train_drgrpo_and_dapo_smoke(self) -> None:
+        for algo in ("drgrpo", "dapo"):
+            r = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "rlvr",
+                    "train",
+                    "--algo",
+                    algo,
+                    "--env",
+                    "stack",
+                    "--steps",
+                    "4",
+                    "--sft-steps",
+                    "4",
+                    "--seed",
+                    "42",
+                ],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn(algo.upper(), r.stdout)
+
+    def test_lab_data_json_schema_and_vm_traces_integrity(self) -> None:
+        lab_path = REPO_ROOT / "data" / "rlvr_lab_data.json"
+        self.assertTrue(lab_path.exists(), "data/rlvr_lab_data.json missing")
+        data = json.loads(lab_path.read_text(encoding="utf-8"))
+
+        for top_key in ("metadata", "gradcheck", "stack_benchmark", "countdown_benchmark", "ttc_scaling", "vm_traces"):
+            self.assertIn(top_key, data)
+        self.assertTrue(data["gradcheck"]["passed"])
+
+        algos = data["stack_benchmark"]["algorithms"]
+        for expected_algo in ("reinforce", "ppo", "grpo", "drgrpo", "dapo", "gfpo"):
+            self.assertIn(expected_algo, algos)
+            self.assertIn("eval_entropy_mean", algos[expected_algo])
+            self.assertIn("mean_eff_group_ratio_mean", algos[expected_algo])
+
+        self.assertEqual(data["ttc_scaling"]["budgets"], [1, 2, 4, 8, 16, 32])
+        self.assertEqual(len(data["vm_traces"]), 6)
+        for trace_item in data["vm_traces"]:
+            for skey in ("sft", "grpo", "drgrpo", "dapo", "gfpo", "prm_beam"):
+                self.assertIn(skey, trace_item["strategies"])
+                st = trace_item["strategies"][skey]
+                self.assertGreater(len(st["steps"]), 0)
+                self.assertEqual(len(st["test_cases"]), 5)
+
+    def test_browser_lab_html_js_dom_id_consistency_and_zero_cdn(self) -> None:
+        import re
+
+        html_path = REPO_ROOT / "index.html"
+        js_path = REPO_ROOT / "app.js"
+        css_path = REPO_ROOT / "styles.css"
+        nojekyll = REPO_ROOT / ".nojekyll"
+        for p in (html_path, js_path, css_path, nojekyll):
+            self.assertTrue(p.exists(), f"Missing browser lab asset: {p.name}")
+
+        html = html_path.read_text(encoding="utf-8")
+        js = js_path.read_text(encoding="utf-8")
+
+        # Zero external CDN dependencies
+        for forbidden in ("cdn.jsdelivr", "unpkg.com", "cdnjs.cloudflare", "fonts.googleapis"):
+            self.assertNotIn(forbidden, html)
+            self.assertNotIn(forbidden, js)
+
+        html_ids = set(re.findall(r'id="([^"]+)"', html))
+        js_ids = set(re.findall(r'\bel\("([^"]+)"\)', js)) | set(
+            re.findall(r'getElementById\("([^"]+)"\)', js)
+        )
+        missing_ids = sorted(js_ids - html_ids)
+        self.assertEqual(missing_ids, [], f"DOM IDs referenced in app.js missing from index.html: {missing_ids}")
+
+    def test_invalid_norm_mode_raises_value_error(self) -> None:
+        policy = AutoregressivePolicy(feature_dim=6, vocab_size=5, hidden_dim=8, embed_dim=4, seed=1)
+        feats = np.zeros((2, 6), dtype=np.float64)
+        actions = np.zeros((2, 3), dtype=np.int64)
+        mask = np.ones((2, 3), dtype=np.float64)
+        lp, _, _ = policy.log_probs(feats, actions)
+        with self.assertRaises(ValueError):
+            ppo_clipped_surrogate_loss_and_dlogits(
+                policy, feats, actions, mask, lp, lp, np.ones((2, 3)), norm_mode="unknown_mode"
+            )
 
 
 if __name__ == "__main__":

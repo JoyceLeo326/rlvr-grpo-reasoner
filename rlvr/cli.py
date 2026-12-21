@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import Sequence
 
 from rlvr.algorithms import (
+    DAPOTrainer,
+    DrGRPOTrainer,
     GFPOTrainer,
     GRPOTrainer,
     PPOTrainer,
@@ -23,6 +25,8 @@ _TRAINERS = {
     "reinforce": REINFORCETrainer,
     "ppo": PPOTrainer,
     "grpo": GRPOTrainer,
+    "drgrpo": DrGRPOTrainer,
+    "dapo": DAPOTrainer,
     "gfpo": GFPOTrainer,
 }
 
